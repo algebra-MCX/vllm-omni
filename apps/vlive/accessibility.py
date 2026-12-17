@@ -1,0 +1,247 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: Copyright contributors to the SGLang-Omni project
+# SPDX-FileCopyrightText: Copyright contributors to the vLLM-Omni project
+# Adapted from SGLive at 8873fe4e. Modified for vLive on macOS. See ATTRIBUTION.md.
+"""macOS accessibility controls and text insertion for the active application."""
+
+from __future__ import annotations
+
+import asyncio
+import ctypes
+import time
+from collections import deque
+from typing import TypedDict
+
+import AppKit
+import ApplicationServices
+import objc
+from ApplicationServices import AXUIElementRef
+
+from .desktop import DesktopError
+
+ROLES = {
+    "AXButton": "button",
+    "AXMenuItem": "menu",
+    "AXMenuBarItem": "menu",
+    "AXTextField": "field",
+    "AXTextArea": "text",
+    "AXCheckBox": "checkbox",
+    "AXComboBox": "dropdown",
+    "AXPopUpButton": "dropdown",
+    "AXLink": "link",
+    "AXRadioButton": "radio",
+    "AXTabGroup": "tabs",
+    "AXRow": "row",
+}
+MAX_CONTROLS = 60
+MAX_VISITS = 400
+TREE_BUDGET_SECONDS = 0.25
+secure_input = ctypes.CDLL("/System/Library/Frameworks/Carbon.framework/Carbon").IsSecureEventInputEnabled
+secure_input.restype = ctypes.c_bool
+
+Rectangle = tuple[float, float, float, float]
+
+
+class Control(TypedDict):
+    role: str
+    name: str
+    rect: Rectangle
+    element: AXUIElementRef
+    state: str
+
+
+def attribute(
+    element: AXUIElementRef, name: str
+) -> str | int | ApplicationServices.AXValueRef | AXUIElementRef | list[AXUIElementRef] | None:
+    error, value = ApplicationServices.AXUIElementCopyAttributeValue(element, name, None)
+    return value if error == ApplicationServices.kAXErrorSuccess else None
+
+
+def label(element: AXUIElementRef) -> str:
+    for name in ("AXTitle", "AXDescription", "AXPlaceholderValue"):
+        text = attribute(element, name)
+        if text:
+            return " ".join(str(text).split())[:100]
+    subrole = attribute(element, "AXSubrole")
+    return {
+        "AXCloseButton": "Close window",
+        "AXFullScreenButton": "Full screen",
+        "AXMinimizeButton": "Minimize window",
+    }.get(subrole, "Text area" if attribute(element, "AXRole") == "AXTextArea" else "")
+
+
+def bounds(element: AXUIElementRef) -> Rectangle | None:
+    position = attribute(element, "AXPosition")
+    size = attribute(element, "AXSize")
+    if position is None or size is None:
+        return None
+    valid_point, point = ApplicationServices.AXValueGetValue(position, ApplicationServices.kAXValueCGPointType, None)
+    valid_size, extent = ApplicationServices.AXValueGetValue(size, ApplicationServices.kAXValueCGSizeType, None)
+    if not valid_point or not valid_size or extent.width <= 0 or extent.height <= 0:
+        return None
+    return point.x, point.y, point.x + extent.width, point.y + extent.height
+
+
+def controls(pid: int, display: Rectangle) -> list[Control]:
+    with objc.autorelease_pool():
+        app = ApplicationServices.AXUIElementCreateApplication(pid)
+        window = attribute(app, "AXFocusedWindow")
+        if window is None:
+            return []
+        left, top, right, bottom = display
+        queue = deque([window])
+        found = []
+        deadline = time.monotonic() + TREE_BUDGET_SECONDS
+        for _ in range(MAX_VISITS):
+            if not queue or len(found) == MAX_CONTROLS or time.monotonic() >= deadline:
+                break
+            element = queue.popleft()
+            if attribute(element, "AXHidden"):
+                continue
+            children = attribute(element, "AXVisibleChildren")
+            if children is None:
+                children = attribute(element, "AXChildren")
+            if children:
+                queue.extend(children[: MAX_VISITS - len(queue)])
+            role = ROLES.get(attribute(element, "AXRole"))
+            if (
+                not role
+                or not attribute(element, "AXEnabled")
+                or attribute(element, "AXSubrole") == "AXSecureTextField"
+            ):
+                continue
+            name = label(element)
+            rect = bounds(element) if name else None
+            if rect is None:
+                continue
+            x1, y1, x2, y2 = rect
+            if left <= (x1 + x2) / 2 < right and top <= (y1 + y2) / 2 < bottom:
+                state = ""
+                if role in {"checkbox", "radio"}:
+                    state = {1: " [checked]", 0: " [unchecked]"}.get(attribute(element, "AXValue"), "")
+                found.append(
+                    Control(
+                        role=role,
+                        name=name,
+                        element=element,
+                        state=state,
+                        rect=(x1 - left, y1 - top, x2 - left, y2 - top),
+                    )
+                )
+        return found
+
+
+def hit(x: float, y: float) -> AXUIElementRef | None:
+    error, element = ApplicationServices.AXUIElementCopyElementAtPosition(
+        ApplicationServices.AXUIElementCreateSystemWide(), x, y, None
+    )
+    return element if error == ApplicationServices.kAXErrorSuccess else None
+
+
+def press_control(control: Control, x: float, y: float, double: bool) -> bool:
+    """Only post a mouse click when the control does not provide a press action."""
+    element = control["element"]
+    actual = hit(x, y)
+    for _ in range(5):
+        if actual is None or actual == element:
+            break
+        actual = attribute(actual, "AXParent")
+    if actual != element or label(element) != control["name"] or not attribute(element, "AXEnabled"):
+        raise DesktopError("Control changed or is covered. Inspect it again.")
+    error, actions = ApplicationServices.AXUIElementCopyActionNames(element, None)
+    if (
+        double
+        or error == ApplicationServices.kAXErrorNotImplemented
+        or (not error and "AXPress" not in (actions or ()))
+    ):
+        return False
+    if error or ApplicationServices.AXUIElementPerformAction(element, "AXPress") != ApplicationServices.kAXErrorSuccess:
+        raise DesktopError("AXPress has an unknown outcome. Check the screen.")
+    return True
+
+
+def focus(pid: int) -> AXUIElementRef | None:
+    return attribute(ApplicationServices.AXUIElementCreateApplication(pid), "AXFocusedUIElement")
+
+
+def check_input(element: AXUIElementRef | None) -> None:
+    if secure_input() or (element is not None and attribute(element, "AXSubrole") == "AXSecureTextField"):
+        raise DesktopError("Secure input is active. Take over manually.")
+
+
+def insert(element: AXUIElementRef, text: str) -> bool:
+    error, writable = ApplicationServices.AXUIElementIsAttributeSettable(element, "AXSelectedText", None)
+    if error or not writable:
+        return False
+    error = ApplicationServices.AXUIElementSetAttributeValue(element, "AXSelectedText", text)
+    if error == ApplicationServices.kAXErrorSuccess:
+        return True
+    if error in (ApplicationServices.kAXErrorAttributeUnsupported, ApplicationServices.kAXErrorNotImplemented):
+        return False
+    raise DesktopError(f"Text insertion failed ({error}). Check the text.")
+
+
+def selection(element: AXUIElementRef) -> tuple[int, int] | None:
+    value = attribute(element, "AXSelectedTextRange")
+    if value is None:
+        return None
+    valid, span = ApplicationServices.AXValueGetValue(value, ApplicationServices.kAXValueCFRangeType, None)
+    return (span[0], span[1]) if valid else None
+
+
+class Paste:
+    """Keep the original pasteboard until the receiver has consumed the paste."""
+
+    def __init__(self, text: str) -> None:
+        self.board = AppKit.NSPasteboard.generalPasteboard()
+        self.text = text
+        self.previous: list[AppKit.NSPasteboardItem] = []
+
+    def __enter__(self) -> None:
+        count = self.board.changeCount()
+        items = self.board.pasteboardItems()
+        if not items and self.board.types():
+            raise DesktopError("Cannot read the current clipboard")
+        for item in items or ():
+            saved = AppKit.NSPasteboardItem.new()
+            for kind in item.types():
+                data = item.dataForType_(kind)
+                if data is None or not saved.setData_forType_(data, kind):
+                    raise DesktopError("Cannot safely preserve the clipboard")
+            self.previous.append(saved)
+        if self.board.changeCount() != count:
+            raise DesktopError("Clipboard changed before paste")
+        self.board.clearContents()
+        success = self.board.setString_forType_(self.text, AppKit.NSPasteboardTypeString)
+        self.owned = self.board.changeCount()
+        if not success:
+            self.restore()
+            raise DesktopError("Could not write pasteboard")
+
+    def restore(self) -> None:
+        if self.board.changeCount() == self.owned:
+            self.board.clearContents()
+            if self.previous and not self.board.writeObjects_(self.previous):
+                raise DesktopError("Could not restore pasteboard")
+
+    def __exit__(self, *exc) -> None:
+        self.restore()
+
+
+async def wait_for_paste(element: AXUIElementRef, before: tuple[int, int] | None) -> None:
+    for _ in range(20):
+        await asyncio.sleep(0.025)
+        if before is not None and selection(element) not in (None, before):
+            return
+
+
+def short_text(element: AXUIElementRef) -> str | None:
+    """Only read a bounded, editable value for local postcondition checks."""
+    check_input(element)
+    if attribute(element, "AXRole") not in {"AXTextField", "AXTextArea", "AXComboBox"}:
+        return None
+    n = attribute(element, "AXNumberOfCharacters")
+    if not isinstance(n, int) or not 0 <= n <= 32768:
+        return None
+    value = attribute(element, "AXValue")
+    return str(value) if isinstance(value, str) and len(value) <= 32768 else None

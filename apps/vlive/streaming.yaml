@@ -1,0 +1,7 @@
+# Optional Qwen3-TTS profile for one interactive listener.
+# Recheck packet cadence and speech quality on your own hardware.
+base_config: ../../vllm_omni/deploy/qwen3_tts.yaml
+connectors:
+  connector_of_shared_memory:
+    extra:
+      codec_chunk_ramp: [1, 2, 4, 8, 16, 25]

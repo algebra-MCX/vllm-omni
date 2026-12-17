@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>vLive · Mac</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <div class="wordmark"><strong>vLive</strong><span>macOS</span></div>
+    <span id="status" role="status">正在连接</span>
+  </header>
+  <section class="control">
+    <div class="actions">
+      <button class="start" id="mic" disabled>开始语音控制</button>
+      <button id="keyboard" disabled>仅文字</button>
+      <button class="stop" id="stop" disabled>停止控制 <kbd>Esc</kbd></button>
+    </div>
+    <p id="scope">未启动。模型服务将收到语音指令。操作需要看屏时，会发送当前显示器的截图、窗口标题和可用控件。</p>
+    <div class="options">
+      <label><input type="checkbox" id="preview"> 在这里预览桌面</label>
+      <label id="frontOption" hidden><input type="checkbox" id="share"> 也向实时语音模型发送屏幕</label>
+      <label><input type="checkbox" id="read" checked> 朗读回复</label>
+    </div>
+  </section>
+  <section id="confirm" role="alert" hidden>
+    <b>等待确认</b>
+    <p id="target"></p>
+    <p>请检查 Mac 上的目标与内容。保持目标窗口在前台，说“确认”或“取消”。30 秒后过期。</p>
+    <button id="decline">取消操作</button>
+  </section>
+  <section id="view" hidden>
+    <p id="title"></p>
+    <div id="stage"><img id="screen" alt="当前显示器预览"><canvas id="overlay"></canvas></div>
+  </section>
+  <div class="columns">
+    <section id="feed">
+      <h2>正在进行</h2>
+      <div id="task" aria-live="polite">等待指令</div>
+      <div id="history" role="log"></div>
+      <form id="prompt">
+        <input id="input" placeholder="输入要交给 Mac 的任务" maxlength="2048" autocomplete="off" disabled>
+        <button id="send" disabled>执行</button>
+      </form>
+      <p>语音示例　打开文本编辑 → 新建文档 → 开始听写，明天下午三点开会 → 结束听写</p>
+    </section>
+    <aside>
+      <section>
+        <h2>本轮耗时</h2>
+        <dl>
+          <dt>转写请求往返</dt><dd id="asr">—</dd>
+          <dt>路由请求往返</dt><dd id="route">—</dd>
+          <dt>首个动作返回</dt><dd id="action">—</dd>
+          <dt>桌面效果核对</dt><dd id="effect">—</dd>
+          <dt>结果文字到达</dt><dd id="reply">—</dd>
+          <dt>语音播放排期</dt><dd id="audio">—</dd>
+          <dt>新语音至暂停派发</dt><dd id="hold">—</dd>
+        </dl>
+        <p>从本机最后一个有声帧或文字指令算起。动作返回无法证明任务成功。播放时间不包含声卡延迟。</p>
+        <button id="save">仅导出耗时</button>
+      </section>
+      <section>
+        <h2>随时接管</h2>
+        <p>开口即暂停派发。按 Esc、点击停止或在执行中亲自按键、点击、滚动，都可以接管桌面。已发出的操作仍可能生效。</p>
+        <p>请使用测试账户和耳机，关闭私人窗口。不要交给它密码、付款、发送或删除任务。</p>
+        <small id="services"></small>
+      </section>
+    </aside>
+  </div>
+</main>
+</body>
+</html>
