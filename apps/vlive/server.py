@@ -226,6 +226,12 @@ app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost
 app.mount("/static", StaticFiles(directory=ASSETS), name="static")
 
 
+@app.get("/pcm_worklet.js")
+async def microphone_processor():
+    shared = ASSETS.parents[2] / "examples/online_serving/realtime_web/app/static/pcm_worklet.js"
+    return FileResponse(shared, media_type="text/javascript")
+
+
 @app.get("/")
 async def index():
     return FileResponse(

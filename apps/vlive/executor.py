@@ -9,7 +9,6 @@ from __future__ import annotations
 import asyncio
 import io
 import itertools
-import json
 import os
 import time
 from collections.abc import Awaitable, Callable
@@ -21,6 +20,8 @@ from typing import TYPE_CHECKING, Any
 import pybase64 as base64
 import regex as re
 
+from .actions import needs_confirmation, validate_action
+from .chat import stream_choices
 from .desktop import DesktopError
 
 if TYPE_CHECKING:
@@ -30,13 +31,14 @@ import httpx
 from PIL import Image, ImageChops, ImageStat
 
 from .tool_calls import (
+    TOOL_CALL,
     ToolCall,
     ToolCallDelta,
-    ToolDefinition,
+    parse_tool_call,
+    tool,
     tool_parameters,
 )
 
-SHORTCUTS = "Command+s, Command+w"
 MAX_STEPS = int(os.environ.get("MAX_STEPS", "25"))
 # Debugging aid: every screenshot and the actions taken on it are written here.
 DUMP_DIR = os.environ.get("DUMP_DIR")
@@ -93,27 +95,6 @@ XY = {
 }
 
 
-def executor_headers() -> dict[str, str]:
-    """Attach credentials per request because the router also uses its client for ASR."""
-    key = os.environ.get("EXECUTOR_API_KEY", "").strip()
-    return {"Authorization": f"Bearer {key}"} if key else {}
-
-
-def tool(name: str, description: str, properties: dict[str, dict[str, str]]) -> ToolDefinition:
-    return {
-        "type": "function",
-        "function": {
-            "name": name,
-            "description": description,
-            "parameters": {
-                "type": "object",
-                "properties": properties,
-                "required": list(properties),
-            },
-        },
-    }
-
-
 ELEMENT = {"element": {"type": "string", "description": "Short description of the visible control"}}
 TOOLS = [
     tool("click", "Click at (x, y)", {**ELEMENT, **XY}),
@@ -125,25 +106,7 @@ TOOLS = [
     tool("answer", "Report the visible result", {"content": {"type": "string"}}),
     tool("ignore", "Not a computer request", {}),
 ]
-TOOL_CALL = re.compile(r"<function=(\w+)>(.*?)</function>", re.DOTALL)
-TOOL_PARAMETER = re.compile(r"<parameter=(\w+)>\n?(.*?)\n?</parameter>", re.DOTALL)
 EXECUTOR_PARAMETERS = tool_parameters(TOOLS)
-
-
-def parse_tool_call(content: str, parameters=None) -> dict:
-    matches = TOOL_CALL.findall(content.split("</think>")[-1])
-    if len(matches) != 1:
-        raise ValueError("Expected one complete tool call")
-    name, body = matches[0]
-    pairs = TOOL_PARAMETER.findall(body)
-    if TOOL_PARAMETER.sub("", body).strip() or len(dict(pairs)) != len(pairs):
-        raise ValueError("Malformed tool parameters")
-    arguments = dict(pairs)
-    point = re.fullmatch(r"\s*\[\s*(-?\d+)\s*,\s*(-?\d+)\s*\]\s*", arguments.get("x", ""))
-    if point and "y" not in arguments:
-        arguments["x"], arguments["y"] = point.groups()
-    call = ToolCall.model_validate({"function": {"name": name, "arguments": arguments}})
-    return call.action(parameters or EXECUTOR_PARAMETERS)
 
 
 LINE_COMMANDS = ("click", "double", "open", "type", "enter", "scroll", "key", "wait", "done", "ignore")
@@ -190,42 +153,6 @@ def parse_action(line: str) -> dict:
     elif kind in ("enter", "ignore", "wait") and not rest:
         return {"action": kind}
     raise ValueError("Invalid action line")
-
-
-# Clicks on a control whose label reads like one of these pause for user confirmation.
-RISKY = re.compile(
-    r"send|submit|delete|remove|pay|purchase|buy|checkout|confirm order|uninstall|format|shut ?down|"
-    r"发送|提交|删除|支付|付款|购买|下单|卸载|关机|close window|退出应用",
-    re.IGNORECASE,
-)
-RISKY_KEY = re.compile(
-    r"delete|\+(?:enter|return)|(?:cmd|command|meta)\+(?:\w+\+)*[wq]$",
-    re.IGNORECASE,
-)
-
-
-def validate_action(action: dict) -> None:
-    kind = action["action"]
-    if kind in {"click", "double_click"}:
-        if any(type(action.get(k)) is not int or not 0 <= action[k] <= 1000 for k in ("x", "y")):
-            raise DesktopError("Invalid screen coordinates")
-    elif kind in {"type", "type_text", "open_app", "press_key", "key"}:
-        field = {"open_app": "name", "press_key": "key", "key": "key"}.get(kind, "text")
-        value = action.get(field)
-        if (
-            not isinstance(value, str)
-            or not value.strip()
-            or len(value) > (4096 if field == "text" else 100)
-            or "\x00" in value
-        ):
-            raise DesktopError("Missing or invalid action value")
-        if kind == "open_app" and ("/" in value or ":" in value or "\n" in value):
-            raise DesktopError("Expected a Mac application name")
-    elif kind == "scroll":
-        if type(action.get("dy")) is not int or not 0 < abs(action["dy"]) <= 3000:
-            raise DesktopError("Invalid scroll amount")
-    elif kind not in ("enter", "wait"):
-        raise DesktopError("This action is unavailable on macOS")
 
 
 Emit = Callable[[dict], Awaitable[None]]
@@ -320,25 +247,11 @@ class Executor:
         }
         content, yielded = "", 0
         pending: dict[int, ToolCall] = {}
-        async with client.stream(
-            "POST",
-            f"{self.base_url}/chat/completions",
-            json=body,
-            headers=executor_headers(),
-        ) as reply:
-            reply.raise_for_status()
-            async for raw in reply.aiter_lines():
-                if not raw.startswith("data:") or not raw[5:].strip():
-                    continue
-                elif raw[5:].strip() == "[DONE]":
+        async with aclosing(stream_choices(client, self.base_url, body)) as choices:
+            async for choice in choices:
+                if choice is None:
                     break
-                else:
-                    choices = json.loads(raw[5:]).get("choices", [])
-                if not choices or choices[0].get("index", 0) != 0:
-                    continue
-                else:
-                    choice = choices[0]
-                    delta = choice.get("delta") or {}
+                delta = choice.get("delta") or {}
                 if not yielded and (pending or delta.get("tool_calls")):
                     for fragment in delta.get("tool_calls") or []:
                         part = ToolCallDelta.model_validate(fragment)
@@ -355,7 +268,7 @@ class Executor:
                 while yielded < min(len(calls), CALLS_PER_STEP):
                     call = "<function={}>{}</function>".format(*calls[yielded])
                     yielded += 1
-                    yield parse_tool_call(call), call
+                    yield parse_tool_call(call, EXECUTOR_PARAMETERS), call
                 if yielded == CALLS_PER_STEP:
                     break
             else:
@@ -478,29 +391,17 @@ class Executor:
             ],
             "stream": True,
         }
-        async with client.stream(
-            "POST",
-            f"{self.base_url}/chat/completions",
-            json=body,
-            headers=executor_headers(),
-        ) as reply:
-            reply.raise_for_status()
-            async for raw in reply.aiter_lines():
-                if not raw.startswith("data:"):
-                    continue
-                raw = raw[5:].strip()
-                if not raw or raw == "[DONE]":
-                    continue
-                for choice in json.loads(raw).get("choices", []):
-                    if choice.get("index", 0) != 0:
-                        continue
-                    finish = choice.get("finish_reason")
-                    if finish and finish != "stop":
-                        raise ValueError("Incomplete action stream")
-                    yield (choice.get("delta") or {}).get("content") or ""
-                    if finish == "stop":
-                        return
-            raise ValueError("Action stream ended before completion")
+        async with aclosing(stream_choices(client, self.base_url, body)) as choices:
+            async for choice in choices:
+                if choice is None:
+                    break
+                finish = choice.get("finish_reason")
+                if finish and finish != "stop":
+                    raise ValueError("Incomplete action stream")
+                yield (choice.get("delta") or {}).get("content") or ""
+                if finish == "stop":
+                    return
+        raise ValueError("Action stream ended before completion")
 
     def from_pixels(self, action: dict) -> dict:
         if self.model.startswith("claude-") and "x" in action:
@@ -510,35 +411,27 @@ class Executor:
             )
         return action
 
-    async def is_risky(self, action: dict) -> bool:
-        if RISKY.search(str(action.get("element", ""))) or RISKY_KEY.search(
-            str(action.get("key", "")).replace(" ", "")
-        ):
-            return True
-        return False
-
-    async def allowed(self, action: dict, target, focus=None) -> bool:
-        """Gate both routed actions and streamed actions, including after a confirmation."""
+    async def ready_to_act(self) -> bool:
         if self.stopped.is_set():
             return False
         await self.may_act.wait()
-        if self.stopped.is_set():
+        return not self.stopped.is_set()
+
+    async def allowed(self, action: dict, target, focus=None) -> bool:
+        if not await self.ready_to_act():
             return False
         validate_action(action)
         hit = self.page.hit(target, action)
-        sensitive = await self.is_risky(action) or (hit and RISKY.search(hit[1]))
+        sensitive = needs_confirmation(action, hit[1] if hit else "")
         if sensitive:
             prompt = {**action, "target": hit[1]} if hit and hit[1] else action
             if not await self.confirm(prompt):
                 await self.emit({"type": "declined", "action": action})
                 return False
-        if self.stopped.is_set():
-            return False
-        await self.may_act.wait()
-        if self.stopped.is_set():
-            return False
-        if sensitive and self.page.hit(target, action) != hit:
-            raise DesktopError("The confirmation target changed")
+            if not await self.ready_to_act():
+                return False
+            if self.page.hit(target, action) != hit:
+                raise DesktopError("The confirmation target changed")
         if self.page.foreground() != target:
             raise DesktopError("Foreground window changed. Action cancelled.")
         if (sensitive or action["action"] in ("type", "type_text", "key", "press_key", "enter")) and self.page.focus(

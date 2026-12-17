@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 from typing import Literal, TypedDict
 
+import regex as re
 from pydantic import BaseModel, Field, field_validator
 
 
@@ -107,3 +108,38 @@ class ToolCallDelta(BaseModel):
         fragment = self.function or {}
         call.function.name += fragment.get("name") or ""
         call.function.arguments += fragment.get("arguments") or ""
+
+
+def tool(name: str, description: str, properties: dict[str, dict[str, str]]) -> ToolDefinition:
+    return {
+        "type": "function",
+        "function": {
+            "name": name,
+            "description": description,
+            "parameters": {
+                "type": "object",
+                "properties": properties,
+                "required": list(properties),
+            },
+        },
+    }
+
+
+TOOL_CALL = re.compile(r"<function=(\w+)>(.*?)</function>", re.DOTALL)
+TOOL_PARAMETER = re.compile(r"<parameter=(\w+)>\n?(.*?)\n?</parameter>", re.DOTALL)
+
+
+def parse_tool_call(content: str, parameters) -> dict:
+    matches = TOOL_CALL.findall(content.split("</think>")[-1])
+    if len(matches) != 1:
+        raise ValueError("Expected one complete tool call")
+    name, body = matches[0]
+    pairs = TOOL_PARAMETER.findall(body)
+    if TOOL_PARAMETER.sub("", body).strip() or len(dict(pairs)) != len(pairs):
+        raise ValueError("Malformed tool parameters")
+    arguments = dict(pairs)
+    point = re.fullmatch(r"\s*\[\s*(-?\d+)\s*,\s*(-?\d+)\s*\]\s*", arguments.get("x", ""))
+    if point and "y" not in arguments:
+        arguments["x"], arguments["y"] = point.groups()
+    call = ToolCall.model_validate({"function": {"name": name, "arguments": arguments}})
+    return call.action(parameters)

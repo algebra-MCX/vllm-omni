@@ -244,3 +244,39 @@ def test_declining_sensitive_label_from_hit_test_does_not_activate_target(
         assert confirm.await_args.args[0]["target"] == "Submit"
 
     asyncio.run(run())
+
+
+@pytest.mark.parametrize(
+    ("label", "expected"),
+    [
+        ("Information", False),
+        ("Sender", False),
+        ("Format text", False),
+        ("Format disk", True),
+        ("Send message", True),
+        ("Delete file", True),
+        ("确认付款", True),
+    ],
+)
+def test_click_confirmation(desktop: Desktop, label: str, expected: bool) -> None:
+    async def run():
+        confirm = AsyncMock(return_value=True)
+        runner = Executor("", "", desktop, AsyncMock(), confirm)
+        runner.may_act.set()
+        assert await runner.allowed({"action": "click", "element": label, "x": 1, "y": 1}, 1, 2)
+        assert confirm.await_count == int(expected)
+
+    asyncio.run(run())
+
+
+def test_interrupted_during_confirmation(desktop: Desktop) -> None:
+    async def run():
+        async def confirm(action):
+            runner.stopped.set()
+            return True
+
+        runner = Executor("", "", desktop, AsyncMock(), confirm)
+        runner.may_act.set()
+        assert not await runner.allowed({"action": "key", "key": "Command+w"}, 1, 2)
+
+    asyncio.run(run())

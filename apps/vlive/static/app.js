@@ -207,7 +207,7 @@ async function arm(mic) {
     await audio.resume()
     if (mic) {
       if (!audio.captureReady) {
-        await audio.audioWorklet.addModule("/static/mic.js")
+        await audio.audioWorklet.addModule("/pcm_worklet.js")
         audio.captureReady = true
       }
       if (audio.sampleRate<16000) throw Error("采样率过低")
@@ -219,7 +219,10 @@ async function arm(mic) {
         return
       }
       stream = input
-      const node = recorder = new AudioWorkletNode(audio,"capture",{numberOfOutputs:0})
+      const node = recorder = new AudioWorkletNode(audio, "fullduplex-pcm-capture", {
+        numberOfOutputs: 0,
+        processorOptions: { targetRate: 16000, frameSamples: 320 }
+      })
       input.getAudioTracks()[0].onended=stop
       node.port.onmessage=event=>{ if(node===recorder) onFrame(event) }
       audio.createMediaStreamSource(input).connect(node)
