@@ -1,0 +1,787 @@
+<svg width="1546pt" height="1020pt"
+ viewBox="0.00 0.00 1546.00 1020.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(23.04 997.44)">
+<title>L</title>
+<polygon fill="#f7faf9" stroke="none" points="-23.04,23.04 -23.04,-997.44 1523.31,-997.44 1523.31,23.04 -23.04,23.04"/>
+
+<g id="e&#45;E0&#45;E1" class="edge">
+<title>E0&#45;&gt;E1</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M837.36,-944.02C703.62,-936.7 439.61,-918.7 218.27,-882 216.25,-881.66 214.2,-881.31 212.15,-880.94"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="212.57,-878.74 205.87,-879.77 211.75,-883.15 212.57,-878.74"/>
+</g>
+
+<g id="e&#45;E0&#45;E3" class="edge">
+<title>E0&#45;&gt;E3</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M837.52,-928.76C780.29,-915.81 703.73,-898.25 636.27,-882 635.8,-881.89 635.33,-881.77 634.86,-881.66"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="635.55,-879.52 628.81,-880.19 634.5,-883.88 635.55,-879.52"/>
+</g>
+
+<g id="e&#45;E0&#45;V1" class="edge">
+<title>E0&#45;&gt;V1</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M978.8,-923.43C995.15,-913.1 1011.14,-899.39 1020.27,-882 1030.68,-862.17 1032.12,-850.61 1020.27,-831.6 1010.3,-815.61 995.22,-803.37 978.7,-794.04"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="979.78,-792.08 973.08,-791.04 977.67,-796.03 979.78,-792.08"/>
+</g>
+
+<g id="e&#45;E0&#45;V3" class="edge">
+<title>E0&#45;&gt;V3</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M871.55,-923.38C846.89,-911.77 817.42,-897.89 791.94,-885.9"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="793.19,-884.01 786.45,-883.31 791.28,-888.06 793.19,-884.01"/>
+</g>
+
+<g id="e&#45;E0&#45;A1" class="edge">
+<title>E0&#45;&gt;A1</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M987.42,-923.38C1017.34,-911.62 1053.18,-897.53 1083.96,-885.44"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="1084.5,-887.63 1089.64,-883.2 1082.86,-883.46 1084.5,-887.63"/>
+</g>
+
+<g id="e&#45;E0&#45;A2" class="edge">
+<title>E0&#45;&gt;A2</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M1011.13,-941.58C1096.28,-933.21 1217.89,-915.66 1250.27,-882 1271.44,-859.99 1274.41,-824.14 1273.19,-798"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="1275.43,-797.86 1272.78,-791.62 1270.96,-798.15 1275.43,-797.86"/>
+</g>
+
+<g id="e&#45;E0&#45;C1" class="edge">
+<title>E0&#45;&gt;C1</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M1011.13,-938.91C1172.04,-919.27 1500.27,-866.77 1500.27,-765.4 1500.27,-765.4 1500.27,-765.4 1500.27,-671 1500.27,-562.38 1395.46,-470.17 1333.58,-425.19"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="1334.91,-423.39 1328.41,-421.48 1332.3,-427.03 1334.91,-423.39"/>
+</g>
+
+<g id="e&#45;E0&#45;C3" class="edge">
+<title>E0&#45;&gt;C3</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M837.38,-947.61C739.02,-944.37 575.43,-931.15 444.27,-882 374.11,-855.71 343.05,-853.09 303.27,-789.6 230.31,-673.16 240.05,-499.32 247.93,-428.04"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="250.12,-428.61 248.63,-422 245.67,-428.1 250.12,-428.61"/>
+</g>
+
+<g id="e&#45;E0&#45;O1" class="edge">
+<title>E0&#45;&gt;O1</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M924.27,-923.5C924.27,-913.33 924.27,-901.41 924.27,-890.54"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="926.51,-890.61 924.27,-884.21 922.03,-890.61 926.51,-890.61"/>
+</g>
+
+<g id="e&#45;E1&#45;E2" class="edge">
+<title>E1&#45;&gt;E2</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M117.27,-831.1C117.27,-820.93 117.27,-809.01 117.27,-798.14"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="119.51,-798.21 117.27,-791.81 115.03,-798.21 119.51,-798.21"/>
+</g>
+
+<g id="e&#45;E1&#45;V2" class="edge">
+<title>E1&#45;&gt;V2</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M201.84,-830.98C242.5,-819.05 291.32,-804.72 332.94,-792.5"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="333.44,-794.69 338.95,-790.73 332.18,-790.39 333.44,-794.69"/>
+</g>
+
+<g id="e&#45;E1&#45;Z1" class="edge">
+<title>E1&#45;&gt;Z1</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M65.83,-831.07C49.12,-820.55 32.1,-806.71 21.27,-789.6 -6.81,-745.23 2.27,-725.51 2.27,-673 2.27,-673 2.27,-673 2.27,-301.4 2.27,-231.39 70.07,-177.71 121.27,-147.16"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="122.16,-149.23 126.56,-144.06 119.9,-145.36 122.16,-149.23"/>
+</g>
+
+<g id="e&#45;E2&#45;V5" class="edge">
+<title>E2&#45;&gt;V5</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M204.25,-746.34C283.88,-730.73 401.45,-707.67 483.45,-691.59"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="483.71,-693.83 489.56,-690.4 482.85,-689.43 483.71,-693.83"/>
+</g>
+
+<g id="e&#45;E2&#45;P0" class="edge">
+<title>E2&#45;&gt;P0</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M127.93,-738.7C132.4,-728.33 137.66,-716.15 142.42,-705.1"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="144.46,-706.03 144.94,-699.27 140.34,-704.26 144.46,-706.03"/>
+</g>
+
+<g id="e&#45;E2&#45;W2" class="edge">
+<title>E2&#45;&gt;W2</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M90.27,-738.74C79.25,-727.19 67.45,-712.6 60.27,-697.2 38.09,-649.61 41.27,-633.11 41.27,-580.6 41.27,-580.6 41.27,-580.6 41.27,-486.2 41.27,-380.56 137.77,-286.72 194.3,-240.81"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="195.7,-242.55 199.29,-236.8 192.9,-239.06 195.7,-242.55"/>
+</g>
+
+<g id="e&#45;E3&#45;C4" class="edge">
+<title>E3&#45;&gt;C4</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M541.1,-831.41C540.9,-806.62 537.59,-767.91 521.27,-739.2 506.93,-713.97 488.31,-720.69 471.27,-697.2 438.46,-651.98 424.27,-636.47 424.27,-580.6 424.27,-580.6 424.27,-580.6 424.27,-486.2 424.27,-413.75 496.82,-361.55 553.19,-331.93"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="554.12,-333.97 558.78,-329.05 552.06,-329.99 554.12,-333.97"/>
+</g>
+
+<g id="e&#45;E3&#45;C5" class="edge">
+<title>E3&#45;&gt;C5</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M453.37,-849.61C409.92,-841.89 360.14,-825.21 329.27,-789.6 294.88,-749.92 310.27,-725.51 310.27,-673 310.27,-673 310.27,-673 310.27,-578.6 310.27,-483.77 369.48,-383.97 403.3,-334.71"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="405.08,-336.06 406.9,-329.53 401.4,-333.5 405.08,-336.06"/>
+</g>
+
+<g id="e&#45;E3&#45;C6" class="edge">
+<title>E3&#45;&gt;C6</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M627.24,-833.11C630.28,-832.56 633.3,-832.05 636.27,-831.6 718.67,-819.02 1313.13,-831.35 1385.27,-789.6 1438.81,-758.62 1461.27,-734.86 1461.27,-673 1461.27,-673 1461.27,-673 1461.27,-486.2 1461.27,-419.72 1401.09,-364.53 1356.47,-332.74"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="1357.96,-331.05 1351.43,-329.22 1355.39,-334.72 1357.96,-331.05"/>
+</g>
+
+<g id="e&#45;E3&#45;O2" class="edge">
+<title>E3&#45;&gt;O2</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M571.69,-831.1C585.89,-819.94 602.78,-806.66 617.65,-794.97"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="618.87,-796.86 622.52,-791.15 616.1,-793.34 618.87,-796.86"/>
+</g>
+
+<g id="e&#45;E3&#45;P0" class="edge">
+<title>E3&#45;&gt;P0</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M453.37,-841.67C405.21,-831.56 345.33,-815.12 296.27,-789.6 253.04,-767.11 211.15,-729.47 184.63,-703.05"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="186.54,-701.79 180.44,-698.83 183.36,-704.95 186.54,-701.79"/>
+</g>
+
+<g id="e&#45;E3&#45;T1" class="edge">
+<title>E3&#45;&gt;T1</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M627.24,-833.11C630.28,-832.56 633.3,-832.06 636.27,-831.6 716.47,-819.3 1309.57,-848.6 1365.27,-789.6 1386.51,-767.11 1376.12,-730.65 1364.01,-704.48"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="1366.14,-703.74 1361.33,-698.96 1362.11,-705.7 1366.14,-703.74"/>
+</g>
+
+<g id="e&#45;V1&#45;V4" class="edge">
+<title>V1&#45;&gt;V4</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M853.85,-738.7C839.65,-727.54 822.76,-714.26 807.89,-702.57"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="809.44,-700.94 803.03,-698.75 806.67,-704.46 809.44,-700.94"/>
+</g>
+
+<g id="e&#45;V2&#45;V4" class="edge">
+<title>V2&#45;&gt;V4</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M511.88,-740.7C561.72,-727.65 624.4,-711.22 675.54,-697.82"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="676.02,-700.01 681.64,-696.22 674.88,-695.68 676.02,-700.01"/>
+</g>
+
+<g id="e&#45;V3&#45;V4" class="edge">
+<title>V3&#45;&gt;V4</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M740.1,-831.14C743.83,-818.77 748.16,-803.48 751.27,-789.6 757.57,-761.49 762.68,-729.13 766,-705.65"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="768.2,-706.1 766.86,-699.45 763.76,-705.48 768.2,-706.1"/>
+</g>
+
+<g id="e&#45;V4&#45;O3" class="edge">
+<title>V4&#45;&gt;O3</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M706.84,-646.18C676.8,-634.42 640.8,-620.33 609.89,-608.24"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="610.95,-606.25 604.18,-606 609.32,-610.42 610.95,-606.25"/>
+</g>
+
+<g id="e&#45;V4&#45;P1" class="edge">
+<title>V4&#45;&gt;P1</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M822.71,-646.18C847.24,-634.57 876.57,-620.69 901.91,-608.7"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="902.54,-610.87 907.37,-606.11 900.63,-606.82 902.54,-610.87"/>
+</g>
+
+<g id="e&#45;V4&#45;P2" class="edge">
+<title>V4&#45;&gt;P2</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M770,-646.3C769.88,-636.13 769.75,-624.21 769.63,-613.34"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="771.87,-613.39 769.56,-607.01 767.39,-613.44 771.87,-613.39"/>
+</g>
+
+<g id="e&#45;V4&#45;P3" class="edge">
+<title>V4&#45;&gt;P3</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M857.11,-648.98C860.2,-648.24 863.26,-647.51 866.27,-646.8 950.86,-626.84 1002.81,-672.54 1057.27,-604.8 1097.04,-555.34 1073.62,-523.32 1057.27,-462 1054.05,-449.92 1048.04,-437.75 1041.74,-427.21"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="1043.79,-426.25 1038.5,-422 1039.98,-428.62 1043.79,-426.25"/>
+</g>
+
+<g id="e&#45;V5&#45;P1" class="edge">
+<title>V5&#45;&gt;P1</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M665.11,-648.98C668.2,-648.24 671.26,-647.51 674.27,-646.8 758.86,-626.84 780.68,-624.76 865.27,-604.8 865.74,-604.69 866.21,-604.58 866.69,-604.47"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="867.04,-606.68 872.74,-603.02 866,-602.33 867.04,-606.68"/>
+</g>
+
+<g id="e&#45;V5&#45;P2" class="edge">
+<title>V5&#45;&gt;P2</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M630.71,-646.18C655.24,-634.57 684.57,-620.69 709.91,-608.7"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="710.54,-610.87 715.37,-606.11 708.63,-606.82 710.54,-610.87"/>
+</g>
+
+<g id="e&#45;A1&#45;A3" class="edge">
+<title>A1&#45;&gt;A3</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M1133.23,-831.1C1124.06,-820.34 1113.22,-807.61 1103.53,-796.23"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="1105.27,-794.82 1099.41,-791.4 1101.86,-797.72 1105.27,-794.82"/>
+</g>
+
+<g id="e&#45;A2&#45;A4" class="edge">
+<title>A2&#45;&gt;A4</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M1184.98,-738.58C1144.45,-726.65 1095.79,-712.32 1054.3,-700.1"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="1055.09,-698 1048.31,-698.34 1053.82,-702.29 1055.09,-698"/>
+</g>
+
+<g id="e&#45;A2&#45;A5" class="edge">
+<title>A2&#45;&gt;A5</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M1237.85,-738.7C1223.65,-727.54 1206.76,-714.26 1191.89,-702.57"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="1193.44,-700.94 1187.03,-698.75 1190.67,-704.46 1193.44,-700.94"/>
+</g>
+
+<g id="e&#45;A2&#45;T1" class="edge">
+<title>A2&#45;&gt;T1</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M1290.31,-738.7C1299.48,-727.94 1310.32,-715.21 1320.01,-703.83"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="1321.68,-705.32 1324.13,-699 1318.27,-702.42 1321.68,-705.32"/>
+</g>
+
+<g id="e&#45;A3&#45;A4" class="edge">
+<title>A3&#45;&gt;A4</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M1045.85,-738.7C1031.65,-727.54 1014.76,-714.26 999.89,-702.57"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="1001.44,-700.94 995.03,-698.75 998.67,-704.46 1001.44,-700.94"/>
+</g>
+
+<g id="e&#45;A3&#45;A5" class="edge">
+<title>A3&#45;&gt;A5</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M1098.31,-738.7C1107.48,-727.94 1118.32,-715.21 1128.01,-703.83"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="1129.68,-705.32 1132.13,-699 1126.27,-702.42 1129.68,-705.32"/>
+</g>
+
+<g id="e&#45;A4&#45;P1" class="edge">
+<title>A4&#45;&gt;P1</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M962,-646.3C961.88,-636.13 961.75,-624.21 961.63,-613.34"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="963.87,-613.39 961.56,-607.01 959.39,-613.44 963.87,-613.39"/>
+</g>
+
+<g id="e&#45;A4&#45;P2" class="edge">
+<title>A4&#45;&gt;P2</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M909.28,-646.18C884.49,-634.57 854.86,-620.69 829.25,-608.7"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="830.47,-606.79 823.72,-606.1 828.57,-610.85 830.47,-606.79"/>
+</g>
+
+<g id="e&#45;A5&#45;P1" class="edge">
+<title>A5&#45;&gt;P1</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M1101.28,-646.18C1076.49,-634.57 1046.86,-620.69 1021.25,-608.7"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="1022.47,-606.79 1015.72,-606.1 1020.57,-610.85 1022.47,-606.79"/>
+</g>
+
+<g id="e&#45;A5&#45;P2" class="edge">
+<title>A5&#45;&gt;P2</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M1067.44,-648.98C1064.35,-648.23 1061.28,-647.51 1058.27,-646.8 972.81,-626.74 950.73,-624.86 865.27,-604.8 864.8,-604.69 864.33,-604.58 863.85,-604.47"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="864.54,-602.33 857.8,-603.03 863.51,-606.69 864.54,-602.33"/>
+</g>
+
+<g id="e&#45;A5&#45;P3" class="edge">
+<title>A5&#45;&gt;P3</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M1150.98,-646.42C1144.61,-605.51 1127.79,-522.01 1090.27,-462 1081.9,-448.61 1070.15,-436.16 1058.61,-425.75"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="1060.22,-424.18 1053.93,-421.64 1057.27,-427.55 1060.22,-424.18"/>
+</g>
+
+<g id="e&#45;C1&#45;C2" class="edge">
+<title>C1&#45;&gt;C2</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M1226.12,-368.98C1196.2,-357.22 1160.36,-343.13 1129.58,-331.04"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="1130.68,-329.06 1123.9,-328.8 1129.04,-333.23 1130.68,-329.06"/>
+</g>
+
+<g id="e&#45;C1&#45;C4" class="edge">
+<title>C1&#45;&gt;C4</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M1202.61,-381.16C1174.75,-377.25 1143.73,-373.07 1115.27,-369.6 937.39,-347.92 890.71,-358.91 714.27,-327.6 713.9,-327.53 713.53,-327.47 713.16,-327.4"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="713.69,-325.22 706.98,-326.23 712.86,-329.62 713.69,-325.22"/>
+</g>
+
+<g id="e&#45;C1&#45;C6" class="edge">
+<title>C1&#45;&gt;C6</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M1294.74,-369.1C1297.01,-358.83 1299.67,-346.78 1302.1,-335.82"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="1304.24,-336.5 1303.44,-329.77 1299.87,-335.54 1304.24,-336.5"/>
+</g>
+
+<g id="e&#45;C2&#45;W1" class="edge">
+<title>C2&#45;&gt;W1</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M1043.69,-276.7C1037.03,-266.13 1029.18,-253.68 1022.11,-242.46"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="1024.06,-241.36 1018.76,-237.14 1020.27,-243.75 1024.06,-241.36"/>
+</g>
+
+<g id="e&#45;C2&#45;W3" class="edge">
+<title>C2&#45;&gt;W3</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M990.9,-276.58C958.38,-264.77 919.39,-250.61 885.97,-238.48"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="886.9,-236.44 880.12,-236.36 885.38,-240.65 886.9,-236.44"/>
+</g>
+
+<g id="e&#45;C2&#45;W4" class="edge">
+<title>C2&#45;&gt;W4</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M1096.16,-276.7C1113.13,-265.34 1133.36,-251.79 1151.04,-239.95"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="1151.91,-242.06 1155.98,-236.64 1149.42,-238.34 1151.91,-242.06"/>
+</g>
+
+<g id="e&#45;C3&#45;C4" class="edge">
+<title>C3&#45;&gt;C4</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M339.25,-372.63C392.18,-359.7 461.15,-342.8 522.27,-327.6 522.74,-327.48 523.21,-327.37 523.68,-327.25"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="524.06,-329.46 529.72,-325.74 522.97,-325.12 524.06,-329.46"/>
+</g>
+
+<g id="e&#45;C3&#45;C5" class="edge">
+<title>C3&#45;&gt;C5</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M299.82,-369.1C321.98,-357.59 348.47,-343.82 371.46,-331.87"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="372.29,-333.97 376.94,-329.03 370.22,-329.99 372.29,-333.97"/>
+</g>
+
+<g id="e&#45;C4&#45;W1" class="edge">
+<title>C4&#45;&gt;W1</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M705.1,-279.38C708.2,-278.64 711.26,-277.91 714.27,-277.2 799.3,-257.19 821.24,-255.21 906.27,-235.2 906.74,-235.09 907.21,-234.98 907.69,-234.87"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="908.04,-237.09 913.74,-233.42 907,-232.73 908.04,-237.09"/>
+</g>
+
+<g id="e&#45;C4&#45;W2" class="edge">
+<title>C4&#45;&gt;W2</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M531.44,-279.38C528.34,-278.64 525.28,-277.91 522.27,-277.2 437.24,-257.19 415.3,-255.21 330.27,-235.2 329.8,-235.09 329.33,-234.98 328.86,-234.87"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="329.54,-232.73 322.8,-233.42 328.5,-237.09 329.54,-232.73"/>
+</g>
+
+<g id="e&#45;C4&#45;W3" class="edge">
+<title>C4&#45;&gt;W3</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M670.99,-276.58C695.65,-264.97 725.12,-251.09 750.6,-239.1"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="751.26,-241.26 756.09,-236.51 749.35,-237.21 751.26,-241.26"/>
+</g>
+
+<g id="e&#45;C4&#45;W4" class="edge">
+<title>C4&#45;&gt;W4</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M705.28,-278.91C708.31,-278.31 711.31,-277.73 714.27,-277.2 883.24,-246.81 929.3,-265.59 1098.27,-235.2 1098.64,-235.13 1099.01,-235.07 1099.38,-235"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="1099.69,-237.22 1105.55,-233.82 1098.85,-232.82 1099.69,-237.22"/>
+</g>
+
+<g id="e&#45;C4&#45;W5" class="edge">
+<title>C4&#45;&gt;W5</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M618.27,-276.7C618.27,-266.53 618.27,-254.61 618.27,-243.74"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="620.51,-243.81 618.27,-237.41 616.03,-243.81 620.51,-243.81"/>
+</g>
+
+<g id="e&#45;C4&#45;W6" class="edge">
+<title>C4&#45;&gt;W6</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M565.55,-276.58C540.89,-264.97 511.42,-251.09 485.94,-239.1"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="487.19,-237.21 480.45,-236.51 485.28,-241.26 487.19,-237.21"/>
+</g>
+
+<g id="e&#45;C5&#45;W1" class="edge">
+<title>C5&#45;&gt;W1</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M513.28,-278.91C516.31,-278.31 519.31,-277.73 522.27,-277.2 691.24,-246.81 737.3,-265.59 906.27,-235.2 906.64,-235.13 907.01,-235.07 907.38,-235"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="907.69,-237.22 913.55,-233.82 906.85,-232.82 907.69,-237.22"/>
+</g>
+
+<g id="e&#45;C5&#45;W2" class="edge">
+<title>C5&#45;&gt;W2</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M373.55,-276.58C348.89,-264.97 319.42,-251.09 293.94,-239.1"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="295.19,-237.21 288.45,-236.51 293.28,-241.26 295.19,-237.21"/>
+</g>
+
+<g id="e&#45;C5&#45;W3" class="edge">
+<title>C5&#45;&gt;W3</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M513.1,-279.38C516.2,-278.64 519.26,-277.91 522.27,-277.2 607.3,-257.19 629.24,-255.21 714.27,-235.2 714.74,-235.09 715.21,-234.98 715.69,-234.87"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="716.04,-237.09 721.74,-233.42 715,-232.73 716.04,-237.09"/>
+</g>
+
+<g id="e&#45;C5&#45;W4" class="edge">
+<title>C5&#45;&gt;W4</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M513.25,-278.77C516.29,-278.21 519.3,-277.68 522.27,-277.2 775.68,-236.34 844.86,-276.06 1098.27,-235.2 1098.64,-235.14 1099.01,-235.08 1099.39,-235.02"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="1099.66,-237.24 1105.57,-233.93 1098.88,-232.83 1099.66,-237.24"/>
+</g>
+
+<g id="e&#45;C5&#45;W5" class="edge">
+<title>C5&#45;&gt;W5</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M478.99,-276.58C503.65,-264.97 533.12,-251.09 558.6,-239.1"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="559.26,-241.26 564.09,-236.51 557.35,-237.21 559.26,-241.26"/>
+</g>
+
+<g id="e&#45;C5&#45;W6" class="edge">
+<title>C5&#45;&gt;W6</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M426.27,-276.7C426.27,-266.53 426.27,-254.61 426.27,-243.74"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="428.51,-243.81 426.27,-237.41 424.03,-243.81 428.51,-243.81"/>
+</g>
+
+<g id="e&#45;C6&#45;Z2" class="edge">
+<title>C6&#45;&gt;Z2</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M1312.67,-276.92C1314.85,-250.57 1313.74,-209.18 1290.27,-184.8 1258.72,-152.02 1142.75,-134.54 1057.85,-125.93"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="1058.32,-123.73 1051.73,-125.32 1057.88,-128.18 1058.32,-123.73"/>
+</g>
+
+<g id="e&#45;O1&#45;A3" class="edge">
+<title>O1&#45;&gt;A3</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M966.08,-831.1C985.31,-819.73 1008.25,-806.18 1028.29,-794.34"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="1029.38,-796.3 1033.75,-791.11 1027.1,-792.44 1029.38,-796.3"/>
+</g>
+
+<g id="e&#45;O1&#45;O2" class="edge">
+<title>O1&#45;&gt;O2</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M850.41,-830.98C815.12,-819.12 772.8,-804.9 736.59,-792.73"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="737.4,-790.64 730.62,-790.72 735.97,-794.88 737.4,-790.64"/>
+</g>
+
+<g id="e&#45;O2&#45;V4" class="edge">
+<title>O2&#45;&gt;V4</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M686.69,-738.7C700.89,-727.54 717.78,-714.26 732.65,-702.57"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="733.87,-704.46 737.52,-698.75 731.1,-700.94 733.87,-704.46"/>
+</g>
+
+<g id="e&#45;O2&#45;O3" class="edge">
+<title>O2&#45;&gt;O3</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M568.51,-740.21C530.94,-728.25 493.07,-712.9 482.27,-697.2 463.55,-669.99 484.95,-635.71 506.67,-611.38"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="508.3,-612.92 510.99,-606.7 505.01,-609.88 508.3,-612.92"/>
+</g>
+
+<g id="e&#45;O3&#45;Z1" class="edge">
+<title>O3&#45;&gt;Z1</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M452.42,-568.4C362.7,-552.9 226.21,-514.4 156.27,-420 93.86,-335.76 110.69,-285.95 138.27,-184.8 141.58,-172.66 147.75,-160.48 154.22,-149.93"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="155.99,-151.32 157.55,-144.72 152.21,-148.91 155.99,-151.32"/>
+</g>
+
+<g id="e&#45;P0&#45;Z3" class="edge">
+<title>P0&#45;&gt;Z3</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M138.64,-646.32C116.19,-612.41 80.27,-548.69 80.27,-488.2 80.27,-488.2 80.27,-488.2 80.27,-301.4 80.27,-243.52 92.82,-220.63 138.27,-184.8 153.68,-172.65 253.54,-151.38 331.4,-136.23"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="331.77,-138.44 337.63,-135.02 330.92,-134.04 331.77,-138.44"/>
+</g>
+
+<g id="e&#45;P1&#45;T2" class="edge">
+<title>P1&#45;&gt;T2</title>
+<path fill="none" stroke="#bc6a2d" stroke-width="1.15" stroke-dasharray="5,2" d="M961.27,-553.9C961.27,-543.73 961.27,-531.81 961.27,-520.94"/>
+<polygon fill="#bc6a2d" stroke="#bc6a2d" stroke-width="1.15" points="963.51,-521.01 961.27,-514.61 959.03,-521.01 963.51,-521.01"/>
+</g>
+
+<g id="e&#45;P1&#45;P4" class="edge">
+<title>P1&#45;&gt;P4</title>
+<path fill="none" stroke="#bc6a2d" stroke-width="1.15" stroke-dasharray="5,2" d="M911.73,-553.9C894.79,-543.24 877.14,-529.3 865.27,-512.4 827.29,-458.31 815.54,-379.71 811.9,-335.93"/>
+<polygon fill="#bc6a2d" stroke="#bc6a2d" stroke-width="1.15" points="814.14,-335.87 811.42,-329.65 809.67,-336.2 814.14,-335.87"/>
+</g>
+
+<g id="e&#45;P2&#45;T2" class="edge">
+<title>P2&#45;&gt;T2</title>
+<path fill="none" stroke="#bc6a2d" stroke-width="1.15" stroke-dasharray="5,2" d="M821.99,-553.78C846.65,-542.17 876.12,-528.29 901.6,-516.3"/>
+<polygon fill="#bc6a2d" stroke="#bc6a2d" stroke-width="1.15" points="902.26,-518.46 907.09,-513.71 900.35,-514.41 902.26,-518.46"/>
+</g>
+
+<g id="e&#45;P2&#45;P4" class="edge">
+<title>P2&#45;&gt;P4</title>
+<path fill="none" stroke="#bc6a2d" stroke-width="1.15" stroke-dasharray="5,2" d="M772.91,-554.18C780.31,-504.53 797.1,-391.8 805.42,-335.97"/>
+<polygon fill="#bc6a2d" stroke="#bc6a2d" stroke-width="1.15" points="807.6,-336.54 806.32,-329.88 803.17,-335.88 807.6,-336.54"/>
+</g>
+
+<g id="e&#45;T1&#45;T2" class="edge">
+<title>T1&#45;&gt;T2</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M1293.95,-646.16C1222.64,-612.3 1095.3,-551.84 1020.55,-516.34"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="1021.79,-514.46 1015.05,-513.74 1019.87,-518.5 1021.79,-514.46"/>
+</g>
+
+<g id="e&#45;T2&#45;P3" class="edge">
+<title>T2&#45;&gt;P3</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M977.12,-461.5C983.9,-450.93 991.89,-438.48 999.08,-427.26"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="1000.93,-428.53 1002.5,-421.94 997.16,-426.11 1000.93,-428.53"/>
+</g>
+
+<g id="e&#45;P3&#45;P4" class="edge">
+<title>P3&#45;&gt;P4</title>
+<path fill="none" stroke="#bc6a2d" stroke-width="1.15" stroke-dasharray="5,2" d="M961.88,-368.98C934.93,-357.32 902.68,-343.37 874.87,-331.34"/>
+<polygon fill="#bc6a2d" stroke="#bc6a2d" stroke-width="1.15" points="875.89,-329.34 869.13,-328.86 874.11,-333.45 875.89,-329.34"/>
+</g>
+
+<g id="e&#45;P4&#45;W1" class="edge">
+<title>P4&#45;&gt;W1</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M862.99,-276.58C887.65,-264.97 917.12,-251.09 942.6,-239.1"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="943.26,-241.26 948.09,-236.51 941.35,-237.21 943.26,-241.26"/>
+</g>
+
+<g id="e&#45;P4&#45;W2" class="edge">
+<title>P4&#45;&gt;W2</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M723.26,-278.91C720.24,-278.31 717.23,-277.73 714.27,-277.2 545.3,-246.81 499.24,-265.59 330.27,-235.2 329.9,-235.13 329.53,-235.07 329.16,-235"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="329.69,-232.82 322.99,-233.82 328.85,-237.22 329.69,-232.82"/>
+</g>
+
+<g id="e&#45;P4&#45;W3" class="edge">
+<title>P4&#45;&gt;W3</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M810.27,-276.7C810.27,-266.53 810.27,-254.61 810.27,-243.74"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="812.51,-243.81 810.27,-237.41 808.03,-243.81 812.51,-243.81"/>
+</g>
+
+<g id="e&#45;P4&#45;W4" class="edge">
+<title>P4&#45;&gt;W4</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M897.02,-281.96C954.25,-269.01 1030.81,-251.45 1098.27,-235.2 1098.74,-235.09 1099.21,-234.97 1099.68,-234.86"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="1100.04,-237.08 1105.74,-233.39 1098.99,-232.72 1100.04,-237.08"/>
+</g>
+
+<g id="e&#45;P4&#45;W5" class="edge">
+<title>P4&#45;&gt;W5</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M757.55,-276.58C732.89,-264.97 703.42,-251.09 677.94,-239.1"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="679.19,-237.21 672.45,-236.51 677.28,-241.26 679.19,-237.21"/>
+</g>
+
+<g id="e&#45;P4&#45;W6" class="edge">
+<title>P4&#45;&gt;W6</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M723.44,-279.38C720.34,-278.64 717.28,-277.91 714.27,-277.2 629.24,-257.19 607.3,-255.21 522.27,-235.2 521.8,-235.09 521.33,-234.98 520.86,-234.87"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="521.54,-232.73 514.8,-233.42 520.5,-237.09 521.54,-232.73"/>
+</g>
+
+<g id="e&#45;W1&#45;Z2" class="edge">
+<title>W1&#45;&gt;Z2</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M991.61,-184.3C987.14,-173.93 981.88,-161.75 977.12,-150.7"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="979.2,-149.86 974.6,-144.87 975.08,-151.63 979.2,-149.86"/>
+</g>
+
+<g id="e&#45;W2&#45;Z1" class="edge">
+<title>W2&#45;&gt;Z1</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M218.69,-184.3C212.03,-173.73 204.18,-161.28 197.11,-150.06"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="199.06,-148.96 193.76,-144.74 195.27,-151.35 199.06,-148.96"/>
+</g>
+
+<g id="e&#45;W3&#45;G" class="edge">
+<title>W3&#45;&gt;G</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M810.27,-184.35C810.27,-151.91 810.27,-94.82 810.27,-58.83"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="812.51,-59.19 810.27,-52.79 808.03,-59.19 812.51,-59.19"/>
+</g>
+
+<g id="e&#45;W4&#45;G" class="edge">
+<title>W4&#45;&gt;G</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M1172.35,-184.32C1147.47,-157.81 1104.45,-116.27 1059.27,-92.4 1011.41,-67.11 953.16,-50.94 905.03,-40.91"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="905.52,-38.73 898.8,-39.64 904.62,-43.12 905.52,-38.73"/>
+</g>
+
+<g id="e&#45;W5&#45;Z2" class="edge">
+<title>W5&#45;&gt;Z2</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M704.88,-186.3C754.72,-173.25 817.4,-156.82 868.54,-143.42"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="869.02,-145.61 874.64,-141.82 867.88,-141.28 869.02,-145.61"/>
+</g>
+
+<g id="e&#45;W6&#45;Z3" class="edge">
+<title>W6&#45;&gt;Z3</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M426.27,-184.3C426.27,-174.13 426.27,-162.21 426.27,-151.34"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="428.51,-151.41 426.27,-145.01 424.03,-151.41 428.51,-151.41"/>
+</g>
+
+<g id="e&#45;Z1&#45;G" class="edge">
+<title>Z1&#45;&gt;G</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M264.2,-102.54C285.78,-99.14 308.86,-95.57 330.27,-92.4 463.82,-72.63 618.57,-51.63 715.45,-38.71"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="715.71,-40.94 721.76,-37.87 715.12,-36.5 715.71,-40.94"/>
+</g>
+
+<g id="e&#45;Z2&#45;G" class="edge">
+<title>Z2&#45;&gt;G</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M921.46,-91.9C902.23,-80.53 879.29,-66.98 859.25,-55.14"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="860.44,-53.24 853.79,-51.91 858.16,-57.1 860.44,-53.24"/>
+</g>
+
+<g id="e&#45;Z3&#45;G" class="edge">
+<title>Z3&#45;&gt;G</title>
+<path fill="none" stroke="#849eab" stroke-width="1.15" d="M512.93,-96.2C573.17,-82.02 653.46,-63.12 715.42,-48.53"/>
+<polygon fill="#849eab" stroke="#849eab" stroke-width="1.15" points="715.86,-50.73 721.57,-47.08 714.83,-46.37 715.86,-50.73"/>
+</g>
+
+<g id="n&#45;E0" class="node">
+<title>E0</title>
+<path fill="#163c43" stroke="#163c43" stroke-width="1.3" d="M998.67,-974.4C998.67,-974.4 849.87,-974.4 849.87,-974.4 843.87,-974.4 837.87,-968.4 837.87,-962.4 837.87,-962.4 837.87,-936 837.87,-936 837.87,-930 843.87,-924 849.87,-924 849.87,-924 998.67,-924 998.67,-924 1004.67,-924 1010.67,-930 1010.67,-936 1010.67,-936 1010.67,-962.4 1010.67,-962.4 1010.67,-968.4 1004.67,-974.4 998.67,-974.4"/>
+<text xml:space="preserve" text-anchor="middle" x="924.27" y="-945" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13.1" fill="#fffefe">E0 &#160;&#160;&#160;公开行为契约</text>
+</g>
+
+<g id="n&#45;E1" class="node">
+<title>E1</title>
+<path fill="#dff4ee" stroke="#4fa99b" stroke-width="1.3" d="M191.67,-882C191.67,-882 42.87,-882 42.87,-882 36.87,-882 30.87,-876 30.87,-870 30.87,-870 30.87,-843.6 30.87,-843.6 30.87,-837.6 36.87,-831.6 42.87,-831.6 42.87,-831.6 191.67,-831.6 191.67,-831.6 197.67,-831.6 203.67,-837.6 203.67,-843.6 203.67,-843.6 203.67,-870 203.67,-870 203.67,-876 197.67,-882 191.67,-882"/>
+<text xml:space="preserve" text-anchor="middle" x="117.27" y="-852.6" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13.1" fill="#0a5a54">E1 &#160;&#160;&#160;视觉反应参照</text>
+</g>
+
+<g id="n&#45;E2" class="node">
+<title>E2</title>
+<path fill="#dff4ee" stroke="#4fa99b" stroke-width="1.3" d="M191.67,-789.6C191.67,-789.6 42.87,-789.6 42.87,-789.6 36.87,-789.6 30.87,-783.6 30.87,-777.6 30.87,-777.6 30.87,-751.2 30.87,-751.2 30.87,-745.2 36.87,-739.2 42.87,-739.2 42.87,-739.2 191.67,-739.2 191.67,-739.2 197.67,-739.2 203.67,-745.2 203.67,-751.2 203.67,-751.2 203.67,-777.6 203.67,-777.6 203.67,-783.6 197.67,-789.6 191.67,-789.6"/>
+<text xml:space="preserve" text-anchor="middle" x="117.27" y="-760.2" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13.1" fill="#0a5a54">E2 &#160;&#160;&#160;随机闭环测量</text>
+</g>
+
+<g id="n&#45;E3" class="node">
+<title>E3</title>
+<path fill="#dff4ee" stroke="#4fa99b" stroke-width="1.3" d="M614.67,-882C614.67,-882 465.87,-882 465.87,-882 459.87,-882 453.87,-876 453.87,-870 453.87,-870 453.87,-843.6 453.87,-843.6 453.87,-837.6 459.87,-831.6 465.87,-831.6 465.87,-831.6 614.67,-831.6 614.67,-831.6 620.67,-831.6 626.67,-837.6 626.67,-843.6 626.67,-843.6 626.67,-870 626.67,-870 626.67,-876 620.67,-882 614.67,-882"/>
+<text xml:space="preserve" text-anchor="middle" x="540.27" y="-852.6" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13.1" fill="#0a5a54">E3 &#160;&#160;&#160;因果记录规范</text>
+</g>
+
+<g id="n&#45;V1" class="node">
+<title>V1</title>
+<path fill="#dff4ee" stroke="#4fa99b" stroke-width="1.3" d="M959.67,-789.6C959.67,-789.6 810.87,-789.6 810.87,-789.6 804.87,-789.6 798.87,-783.6 798.87,-777.6 798.87,-777.6 798.87,-751.2 798.87,-751.2 798.87,-745.2 804.87,-739.2 810.87,-739.2 810.87,-739.2 959.67,-739.2 959.67,-739.2 965.67,-739.2 971.67,-745.2 971.67,-751.2 971.67,-751.2 971.67,-777.6 971.67,-777.6 971.67,-783.6 965.67,-789.6 959.67,-789.6"/>
+<text xml:space="preserve" text-anchor="middle" x="885.27" y="-760.2" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13.1" fill="#0a5a54">V1 &#160;&#160;&#160;音画分包</text>
+</g>
+
+<g id="n&#45;V2" class="node">
+<title>V2</title>
+<path fill="#dff4ee" stroke="#4fa99b" stroke-width="1.3" d="M499.67,-789.6C499.67,-789.6 350.87,-789.6 350.87,-789.6 344.87,-789.6 338.87,-783.6 338.87,-777.6 338.87,-777.6 338.87,-751.2 338.87,-751.2 338.87,-745.2 344.87,-739.2 350.87,-739.2 350.87,-739.2 499.67,-739.2 499.67,-739.2 505.67,-739.2 511.67,-745.2 511.67,-751.2 511.67,-751.2 511.67,-777.6 511.67,-777.6 511.67,-783.6 505.67,-789.6 499.67,-789.6"/>
+<text xml:space="preserve" text-anchor="middle" x="425.27" y="-760.2" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13.1" fill="#0a5a54">V2 &#160;&#160;&#160;微小变化保留</text>
+</g>
+
+<g id="n&#45;V3" class="node">
+<title>V3</title>
+<path fill="#dff4ee" stroke="#4fa99b" stroke-width="1.3" d="M806.67,-882C806.67,-882 657.87,-882 657.87,-882 651.87,-882 645.87,-876 645.87,-870 645.87,-870 645.87,-843.6 645.87,-843.6 645.87,-837.6 651.87,-831.6 657.87,-831.6 657.87,-831.6 806.67,-831.6 806.67,-831.6 812.67,-831.6 818.67,-837.6 818.67,-843.6 818.67,-843.6 818.67,-870 818.67,-870 818.67,-876 812.67,-882 806.67,-882"/>
+<text xml:space="preserve" text-anchor="middle" x="732.27" y="-852.6" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13.1" fill="#0a5a54">V3 &#160;&#160;&#160;队列与瞬态事件</text>
+</g>
+
+<g id="n&#45;V4" class="node">
+<title>V4</title>
+<path fill="#ffffff" stroke="#abbfcc" stroke-width="1.3" d="M844.67,-697.2C844.67,-697.2 695.87,-697.2 695.87,-697.2 689.87,-697.2 683.87,-691.2 683.87,-685.2 683.87,-685.2 683.87,-658.8 683.87,-658.8 683.87,-652.8 689.87,-646.8 695.87,-646.8 695.87,-646.8 844.67,-646.8 844.67,-646.8 850.67,-646.8 856.67,-652.8 856.67,-658.8 856.67,-658.8 856.67,-685.2 856.67,-685.2 856.67,-691.2 850.67,-697.2 844.67,-697.2"/>
+<text xml:space="preserve" text-anchor="middle" x="770.27" y="-667.8" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13.1" fill="#223e4e">V4 &#160;&#160;&#160;真实视觉消费</text>
+</g>
+
+<g id="n&#45;V5" class="node">
+<title>V5</title>
+<path fill="#fff0d8" stroke="#dea059" stroke-width="1.3" d="M652.67,-697.2C652.67,-697.2 503.87,-697.2 503.87,-697.2 497.87,-697.2 491.87,-691.2 491.87,-685.2 491.87,-685.2 491.87,-658.8 491.87,-658.8 491.87,-652.8 497.87,-646.8 503.87,-646.8 503.87,-646.8 652.67,-646.8 652.67,-646.8 658.67,-646.8 664.67,-652.8 664.67,-658.8 664.67,-658.8 664.67,-685.2 664.67,-685.2 664.67,-691.2 658.67,-697.2 652.67,-697.2"/>
+<text xml:space="preserve" text-anchor="middle" x="578.27" y="-667.8" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13.1" fill="#743c15">V5 &#160;&#160;&#160;陌生界面定位</text>
+</g>
+
+<g id="n&#45;A1" class="node">
+<title>A1</title>
+<path fill="#dff4ee" stroke="#4fa99b" stroke-width="1.3" d="M1228.67,-882C1228.67,-882 1079.87,-882 1079.87,-882 1073.87,-882 1067.87,-876 1067.87,-870 1067.87,-870 1067.87,-843.6 1067.87,-843.6 1067.87,-837.6 1073.87,-831.6 1079.87,-831.6 1079.87,-831.6 1228.67,-831.6 1228.67,-831.6 1234.67,-831.6 1240.67,-837.6 1240.67,-843.6 1240.67,-843.6 1240.67,-870 1240.67,-870 1240.67,-876 1234.67,-882 1228.67,-882"/>
+<text xml:space="preserve" text-anchor="middle" x="1154.27" y="-852.6" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13.1" fill="#0a5a54">A1 &#160;&#160;&#160;音画交换样本</text>
+</g>
+
+<g id="n&#45;A2" class="node">
+<title>A2</title>
+<path fill="#dff4ee" stroke="#4fa99b" stroke-width="1.3" d="M1343.67,-789.6C1343.67,-789.6 1194.87,-789.6 1194.87,-789.6 1188.87,-789.6 1182.87,-783.6 1182.87,-777.6 1182.87,-777.6 1182.87,-751.2 1182.87,-751.2 1182.87,-745.2 1188.87,-739.2 1194.87,-739.2 1194.87,-739.2 1343.67,-739.2 1343.67,-739.2 1349.67,-739.2 1355.67,-745.2 1355.67,-751.2 1355.67,-751.2 1355.67,-777.6 1355.67,-777.6 1355.67,-783.6 1349.67,-789.6 1343.67,-789.6"/>
+<text xml:space="preserve" text-anchor="middle" x="1269.27" y="-760.2" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13.1" fill="#0a5a54">A2 &#160;&#160;&#160;句尾前能做什么</text>
+</g>
+
+<g id="n&#45;A3" class="node">
+<title>A3</title>
+<path fill="#fff0d8" stroke="#dea059" stroke-width="1.3" d="M1151.67,-789.6C1151.67,-789.6 1002.87,-789.6 1002.87,-789.6 996.87,-789.6 990.87,-783.6 990.87,-777.6 990.87,-777.6 990.87,-751.2 990.87,-751.2 990.87,-745.2 996.87,-739.2 1002.87,-739.2 1002.87,-739.2 1151.67,-739.2 1151.67,-739.2 1157.67,-739.2 1163.67,-745.2 1163.67,-751.2 1163.67,-751.2 1163.67,-777.6 1163.67,-777.6 1163.67,-783.6 1157.67,-789.6 1151.67,-789.6"/>
+<text xml:space="preserve" text-anchor="middle" x="1077.27" y="-760.2" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13.1" fill="#743c15">A3 &#160;&#160;&#160;真实音画绑定</text>
+</g>
+
+<g id="n&#45;A4" class="node">
+<title>A4</title>
+<path fill="#ffffff" stroke="#abbfcc" stroke-width="1.3" d="M1036.67,-697.2C1036.67,-697.2 887.87,-697.2 887.87,-697.2 881.87,-697.2 875.87,-691.2 875.87,-685.2 875.87,-685.2 875.87,-658.8 875.87,-658.8 875.87,-652.8 881.87,-646.8 887.87,-646.8 887.87,-646.8 1036.67,-646.8 1036.67,-646.8 1042.67,-646.8 1048.67,-652.8 1048.67,-658.8 1048.67,-658.8 1048.67,-685.2 1048.67,-685.2 1048.67,-691.2 1042.67,-697.2 1036.67,-697.2"/>
+<text xml:space="preserve" text-anchor="middle" x="962.27" y="-667.8" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13.1" fill="#223e4e">A4 &#160;&#160;&#160;命令、旁白与信号</text>
+</g>
+
+<g id="n&#45;A5" class="node">
+<title>A5</title>
+<path fill="#ffffff" stroke="#abbfcc" stroke-width="1.3" d="M1228.67,-697.2C1228.67,-697.2 1079.87,-697.2 1079.87,-697.2 1073.87,-697.2 1067.87,-691.2 1067.87,-685.2 1067.87,-685.2 1067.87,-658.8 1067.87,-658.8 1067.87,-652.8 1073.87,-646.8 1079.87,-646.8 1079.87,-646.8 1228.67,-646.8 1228.67,-646.8 1234.67,-646.8 1240.67,-652.8 1240.67,-658.8 1240.67,-658.8 1240.67,-685.2 1240.67,-685.2 1240.67,-691.2 1234.67,-697.2 1228.67,-697.2"/>
+<text xml:space="preserve" text-anchor="middle" x="1154.27" y="-667.8" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13.1" fill="#223e4e">A5 &#160;&#160;&#160;保留约束的改口</text>
+</g>
+
+<g id="n&#45;C1" class="node">
+<title>C1</title>
+<path fill="#fff0d8" stroke="#dea059" stroke-width="1.3" d="M1363.67,-420C1363.67,-420 1214.87,-420 1214.87,-420 1208.87,-420 1202.87,-414 1202.87,-408 1202.87,-408 1202.87,-381.6 1202.87,-381.6 1202.87,-375.6 1208.87,-369.6 1214.87,-369.6 1214.87,-369.6 1363.67,-369.6 1363.67,-369.6 1369.67,-369.6 1375.67,-375.6 1375.67,-381.6 1375.67,-381.6 1375.67,-408 1375.67,-408 1375.67,-414 1369.67,-420 1363.67,-420"/>
+<text xml:space="preserve" text-anchor="middle" x="1289.27" y="-390.6" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13.1" fill="#743c15">C1 &#160;&#160;&#160;本机宿主与权限</text>
+</g>
+
+<g id="n&#45;C2" class="node">
+<title>C2</title>
+<path fill="#ffffff" stroke="#abbfcc" stroke-width="1.3" d="M1133.67,-327.6C1133.67,-327.6 984.87,-327.6 984.87,-327.6 978.87,-327.6 972.87,-321.6 972.87,-315.6 972.87,-315.6 972.87,-289.2 972.87,-289.2 972.87,-283.2 978.87,-277.2 984.87,-277.2 984.87,-277.2 1133.67,-277.2 1133.67,-277.2 1139.67,-277.2 1145.67,-283.2 1145.67,-289.2 1145.67,-289.2 1145.67,-315.6 1145.67,-315.6 1145.67,-321.6 1139.67,-327.6 1133.67,-327.6"/>
+<text xml:space="preserve" text-anchor="middle" x="1059.27" y="-298.2" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13.1" fill="#223e4e">C2 &#160;&#160;&#160;标注与坐标一致</text>
+</g>
+
+<g id="n&#45;C3" class="node">
+<title>C3</title>
+<path fill="#dff4ee" stroke="#4fa99b" stroke-width="1.3" d="M326.67,-420C326.67,-420 177.87,-420 177.87,-420 171.87,-420 165.87,-414 165.87,-408 165.87,-408 165.87,-381.6 165.87,-381.6 165.87,-375.6 171.87,-369.6 177.87,-369.6 177.87,-369.6 326.67,-369.6 326.67,-369.6 332.67,-369.6 338.67,-375.6 338.67,-381.6 338.67,-381.6 338.67,-408 338.67,-408 338.67,-414 332.67,-420 326.67,-420"/>
+<text xml:space="preserve" text-anchor="middle" x="252.27" y="-390.6" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13.1" fill="#0a5a54">C3 &#160;&#160;&#160;提交与撤销</text>
+</g>
+
+<g id="n&#45;C4" class="node">
+<title>C4</title>
+<path fill="#ffffff" stroke="#abbfcc" stroke-width="1.3" d="M692.67,-327.6C692.67,-327.6 543.87,-327.6 543.87,-327.6 537.87,-327.6 531.87,-321.6 531.87,-315.6 531.87,-315.6 531.87,-289.2 531.87,-289.2 531.87,-283.2 537.87,-277.2 543.87,-277.2 543.87,-277.2 692.67,-277.2 692.67,-277.2 698.67,-277.2 704.67,-283.2 704.67,-289.2 704.67,-289.2 704.67,-315.6 704.67,-315.6 704.67,-321.6 698.67,-327.6 692.67,-327.6"/>
+<text xml:space="preserve" text-anchor="middle" x="618.27" y="-298.2" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13.1" fill="#223e4e">C4 &#160;&#160;&#160;物理接管与回执</text>
+</g>
+
+<g id="n&#45;C5" class="node">
+<title>C5</title>
+<path fill="#fff0d8" stroke="#dea059" stroke-width="1.3" d="M500.67,-327.6C500.67,-327.6 351.87,-327.6 351.87,-327.6 345.87,-327.6 339.87,-321.6 339.87,-315.6 339.87,-315.6 339.87,-289.2 339.87,-289.2 339.87,-283.2 345.87,-277.2 351.87,-277.2 351.87,-277.2 500.67,-277.2 500.67,-277.2 506.67,-277.2 512.67,-283.2 512.67,-289.2 512.67,-289.2 512.67,-315.6 512.67,-315.6 512.67,-321.6 506.67,-327.6 500.67,-327.6"/>
+<text xml:space="preserve" text-anchor="middle" x="426.27" y="-298.2" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13.1" fill="#743c15">C5 &#160;&#160;&#160;事前风险和授权</text>
+</g>
+
+<g id="n&#45;C6" class="node">
+<title>C6</title>
+<path fill="#ffffff" stroke="#abbfcc" stroke-width="1.3" d="M1383.67,-327.6C1383.67,-327.6 1234.87,-327.6 1234.87,-327.6 1228.87,-327.6 1222.87,-321.6 1222.87,-315.6 1222.87,-315.6 1222.87,-289.2 1222.87,-289.2 1222.87,-283.2 1228.87,-277.2 1234.87,-277.2 1234.87,-277.2 1383.67,-277.2 1383.67,-277.2 1389.67,-277.2 1395.67,-283.2 1395.67,-289.2 1395.67,-289.2 1395.67,-315.6 1395.67,-315.6 1395.67,-321.6 1389.67,-327.6 1383.67,-327.6"/>
+<text xml:space="preserve" text-anchor="middle" x="1309.27" y="-298.2" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13.1" fill="#223e4e">C6 &#160;&#160;&#160;隐私与偏好</text>
+</g>
+
+<g id="n&#45;O1" class="node">
+<title>O1</title>
+<path fill="#dff4ee" stroke="#4fa99b" stroke-width="1.3" d="M998.67,-882C998.67,-882 849.87,-882 849.87,-882 843.87,-882 837.87,-876 837.87,-870 837.87,-870 837.87,-843.6 837.87,-843.6 837.87,-837.6 843.87,-831.6 849.87,-831.6 849.87,-831.6 998.67,-831.6 998.67,-831.6 1004.67,-831.6 1010.67,-837.6 1010.67,-843.6 1010.67,-843.6 1010.67,-870 1010.67,-870 1010.67,-876 1004.67,-882 998.67,-882"/>
+<text xml:space="preserve" text-anchor="middle" x="924.27" y="-852.6" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13.1" fill="#0a5a54">O1 &#160;&#160;&#160;上游能力地图</text>
+</g>
+
+<g id="n&#45;O2" class="node">
+<title>O2</title>
+<path fill="#fff0d8" stroke="#dea059" stroke-width="1.3" d="M729.67,-789.6C729.67,-789.6 580.87,-789.6 580.87,-789.6 574.87,-789.6 568.87,-783.6 568.87,-777.6 568.87,-777.6 568.87,-751.2 568.87,-751.2 568.87,-745.2 574.87,-739.2 580.87,-739.2 580.87,-739.2 729.67,-739.2 729.67,-739.2 735.67,-739.2 741.67,-745.2 741.67,-751.2 741.67,-751.2 741.67,-777.6 741.67,-777.6 741.67,-783.6 735.67,-789.6 729.67,-789.6"/>
+<text xml:space="preserve" text-anchor="middle" x="655.27" y="-760.2" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13.1" fill="#743c15">O2 &#160;&#160;&#160;模型消费可观测</text>
+</g>
+
+<g id="n&#45;O3" class="node">
+<title>O3</title>
+<path fill="#ffffff" stroke="#abbfcc" stroke-width="1.3" d="M613.67,-604.8C613.67,-604.8 464.87,-604.8 464.87,-604.8 458.87,-604.8 452.87,-598.8 452.87,-592.8 452.87,-592.8 452.87,-566.4 452.87,-566.4 452.87,-560.4 458.87,-554.4 464.87,-554.4 464.87,-554.4 613.67,-554.4 613.67,-554.4 619.67,-554.4 625.67,-560.4 625.67,-566.4 625.67,-566.4 625.67,-592.8 625.67,-592.8 625.67,-598.8 619.67,-604.8 613.67,-604.8"/>
+<text xml:space="preserve" text-anchor="middle" x="539.27" y="-575.4" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13.1" fill="#223e4e">O3 &#160;&#160;&#160;负载下仍可纠正</text>
+</g>
+
+<g id="n&#45;P0" class="node">
+<title>P0</title>
+<path fill="#fff0d8" stroke="#dea059" stroke-width="1.3" d="M230.67,-697.2C230.67,-697.2 81.87,-697.2 81.87,-697.2 75.87,-697.2 69.87,-691.2 69.87,-685.2 69.87,-685.2 69.87,-658.8 69.87,-658.8 69.87,-652.8 75.87,-646.8 81.87,-646.8 81.87,-646.8 230.67,-646.8 230.67,-646.8 236.67,-646.8 242.67,-652.8 242.67,-658.8 242.67,-658.8 242.67,-685.2 242.67,-685.2 242.67,-691.2 236.67,-697.2 230.67,-697.2"/>
+<text xml:space="preserve" text-anchor="middle" x="156.27" y="-667.8" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13.1" fill="#743c15">P0 &#160;&#160;&#160;串行与脚本对照</text>
+</g>
+
+<g id="n&#45;P1" class="node">
+<title>P1</title>
+<path fill="#ffffff" stroke="#abbfcc" stroke-width="1.3" d="M1035.67,-604.8C1035.67,-604.8 886.87,-604.8 886.87,-604.8 880.87,-604.8 874.87,-598.8 874.87,-592.8 874.87,-592.8 874.87,-566.4 874.87,-566.4 874.87,-560.4 880.87,-554.4 886.87,-554.4 886.87,-554.4 1035.67,-554.4 1035.67,-554.4 1041.67,-554.4 1047.67,-560.4 1047.67,-566.4 1047.67,-566.4 1047.67,-592.8 1047.67,-592.8 1047.67,-598.8 1041.67,-604.8 1035.67,-604.8"/>
+<text xml:space="preserve" text-anchor="middle" x="961.27" y="-575.4" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13.1" fill="#223e4e">P1 &#160;&#160;&#160;原生统一策略</text>
+</g>
+
+<g id="n&#45;P2" class="node">
+<title>P2</title>
+<path fill="#ffffff" stroke="#abbfcc" stroke-width="1.3" d="M843.67,-604.8C843.67,-604.8 694.87,-604.8 694.87,-604.8 688.87,-604.8 682.87,-598.8 682.87,-592.8 682.87,-592.8 682.87,-566.4 682.87,-566.4 682.87,-560.4 688.87,-554.4 694.87,-554.4 694.87,-554.4 843.67,-554.4 843.67,-554.4 849.67,-554.4 855.67,-560.4 855.67,-566.4 855.67,-566.4 855.67,-592.8 855.67,-592.8 855.67,-598.8 849.67,-604.8 843.67,-604.8"/>
+<text xml:space="preserve" text-anchor="middle" x="769.27" y="-575.4" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13.1" fill="#223e4e">P2 &#160;&#160;&#160;多频率策略</text>
+</g>
+
+<g id="n&#45;T1" class="node">
+<title>T1</title>
+<path fill="#fff0d8" stroke="#dea059" stroke-width="1.3" d="M1420.67,-697.2C1420.67,-697.2 1271.87,-697.2 1271.87,-697.2 1265.87,-697.2 1259.87,-691.2 1259.87,-685.2 1259.87,-685.2 1259.87,-658.8 1259.87,-658.8 1259.87,-652.8 1265.87,-646.8 1271.87,-646.8 1271.87,-646.8 1420.67,-646.8 1420.67,-646.8 1426.67,-646.8 1432.67,-652.8 1432.67,-658.8 1432.67,-658.8 1432.67,-685.2 1432.67,-685.2 1432.67,-691.2 1426.67,-697.2 1420.67,-697.2"/>
+<text xml:space="preserve" text-anchor="middle" x="1346.27" y="-667.8" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13.1" fill="#743c15">T1 &#160;&#160;&#160;时间因果训练集</text>
+</g>
+
+<g id="n&#45;T2" class="node">
+<title>T2</title>
+<path fill="#ffffff" stroke="#abbfcc" stroke-width="1.3" d="M1035.67,-512.4C1035.67,-512.4 886.87,-512.4 886.87,-512.4 880.87,-512.4 874.87,-506.4 874.87,-500.4 874.87,-500.4 874.87,-474 874.87,-474 874.87,-468 880.87,-462 886.87,-462 886.87,-462 1035.67,-462 1035.67,-462 1041.67,-462 1047.67,-468 1047.67,-474 1047.67,-474 1047.67,-500.4 1047.67,-500.4 1047.67,-506.4 1041.67,-512.4 1035.67,-512.4"/>
+<text xml:space="preserve" text-anchor="middle" x="961.27" y="-483" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13.1" fill="#223e4e">T2 &#160;&#160;&#160;失败归因与训练</text>
+</g>
+
+<g id="n&#45;P3" class="node">
+<title>P3</title>
+<path fill="#ffffff" stroke="#abbfcc" stroke-width="1.3" d="M1093.67,-420C1093.67,-420 944.87,-420 944.87,-420 938.87,-420 932.87,-414 932.87,-408 932.87,-408 932.87,-381.6 932.87,-381.6 932.87,-375.6 938.87,-369.6 944.87,-369.6 944.87,-369.6 1093.67,-369.6 1093.67,-369.6 1099.67,-369.6 1105.67,-375.6 1105.67,-381.6 1105.67,-381.6 1105.67,-408 1105.67,-408 1105.67,-414 1099.67,-420 1093.67,-420"/>
+<text xml:space="preserve" text-anchor="middle" x="1019.27" y="-390.6" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13.1" fill="#223e4e">P3 &#160;&#160;&#160;学习型或新结构</text>
+</g>
+
+<g id="n&#45;P4" class="node">
+<title>P4</title>
+<path fill="#163c43" stroke="#163c43" stroke-width="1.3" d="M884.67,-327.6C884.67,-327.6 735.87,-327.6 735.87,-327.6 729.87,-327.6 723.87,-321.6 723.87,-315.6 723.87,-315.6 723.87,-289.2 723.87,-289.2 723.87,-283.2 729.87,-277.2 735.87,-277.2 735.87,-277.2 884.67,-277.2 884.67,-277.2 890.67,-277.2 896.67,-283.2 896.67,-289.2 896.67,-289.2 896.67,-315.6 896.67,-315.6 896.67,-321.6 890.67,-327.6 884.67,-327.6"/>
+<text xml:space="preserve" text-anchor="middle" x="810.27" y="-298.2" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13.1" fill="#fffefe">P4 &#160;&#160;&#160;候选准入 OR</text>
+</g>
+
+<g id="n&#45;W1" class="node">
+<title>W1</title>
+<path fill="#ffffff" stroke="#abbfcc" stroke-width="1.3" d="M1076.67,-235.2C1076.67,-235.2 927.87,-235.2 927.87,-235.2 921.87,-235.2 915.87,-229.2 915.87,-223.2 915.87,-223.2 915.87,-196.8 915.87,-196.8 915.87,-190.8 921.87,-184.8 927.87,-184.8 927.87,-184.8 1076.67,-184.8 1076.67,-184.8 1082.67,-184.8 1088.67,-190.8 1088.67,-196.8 1088.67,-196.8 1088.67,-223.2 1088.67,-223.2 1088.67,-229.2 1082.67,-235.2 1076.67,-235.2"/>
+<text xml:space="preserve" text-anchor="middle" x="1002.27" y="-205.8" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13.1" fill="#223e4e">W1 &#160;&#160;&#160;图表协作与接管</text>
+</g>
+
+<g id="n&#45;W2" class="node">
+<title>W2</title>
+<path fill="#ffffff" stroke="#abbfcc" stroke-width="1.3" d="M308.67,-235.2C308.67,-235.2 159.87,-235.2 159.87,-235.2 153.87,-235.2 147.87,-229.2 147.87,-223.2 147.87,-223.2 147.87,-196.8 147.87,-196.8 147.87,-190.8 153.87,-184.8 159.87,-184.8 159.87,-184.8 308.67,-184.8 308.67,-184.8 314.67,-184.8 320.67,-190.8 320.67,-196.8 320.67,-196.8 320.67,-223.2 320.67,-223.2 320.67,-229.2 314.67,-235.2 308.67,-235.2"/>
+<text xml:space="preserve" text-anchor="middle" x="234.27" y="-205.8" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13.1" fill="#223e4e">W2 &#160;&#160;&#160;随机点击与导航</text>
+</g>
+
+<g id="n&#45;W3" class="node">
+<title>W3</title>
+<path fill="#ffffff" stroke="#abbfcc" stroke-width="1.3" d="M884.67,-235.2C884.67,-235.2 735.87,-235.2 735.87,-235.2 729.87,-235.2 723.87,-229.2 723.87,-223.2 723.87,-223.2 723.87,-196.8 723.87,-196.8 723.87,-190.8 729.87,-184.8 735.87,-184.8 735.87,-184.8 884.67,-184.8 884.67,-184.8 890.67,-184.8 896.67,-190.8 896.67,-196.8 896.67,-196.8 896.67,-223.2 896.67,-223.2 896.67,-229.2 890.67,-235.2 884.67,-235.2"/>
+<text xml:space="preserve" text-anchor="middle" x="810.27" y="-205.8" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13.1" fill="#223e4e">W3 &#160;&#160;&#160;视频与动态计分</text>
+</g>
+
+<g id="n&#45;W4" class="node">
+<title>W4</title>
+<path fill="#ffffff" stroke="#abbfcc" stroke-width="1.3" d="M1268.67,-235.2C1268.67,-235.2 1119.87,-235.2 1119.87,-235.2 1113.87,-235.2 1107.87,-229.2 1107.87,-223.2 1107.87,-223.2 1107.87,-196.8 1107.87,-196.8 1107.87,-190.8 1113.87,-184.8 1119.87,-184.8 1119.87,-184.8 1268.67,-184.8 1268.67,-184.8 1274.67,-184.8 1280.67,-190.8 1280.67,-196.8 1280.67,-196.8 1280.67,-223.2 1280.67,-223.2 1280.67,-229.2 1274.67,-235.2 1268.67,-235.2"/>
+<text xml:space="preserve" text-anchor="middle" x="1194.27" y="-205.8" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13.1" fill="#223e4e">W4 &#160;&#160;&#160;旁白创作与对象编辑</text>
+</g>
+
+<g id="n&#45;W5" class="node">
+<title>W5</title>
+<path fill="#ffffff" stroke="#abbfcc" stroke-width="1.3" d="M692.67,-235.2C692.67,-235.2 543.87,-235.2 543.87,-235.2 537.87,-235.2 531.87,-229.2 531.87,-223.2 531.87,-223.2 531.87,-196.8 531.87,-196.8 531.87,-190.8 537.87,-184.8 543.87,-184.8 543.87,-184.8 692.67,-184.8 692.67,-184.8 698.67,-184.8 704.67,-190.8 704.67,-196.8 704.67,-196.8 704.67,-223.2 704.67,-223.2 704.67,-229.2 698.67,-235.2 692.67,-235.2"/>
+<text xml:space="preserve" text-anchor="middle" x="618.27" y="-205.8" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13.1" fill="#223e4e">W5 &#160;&#160;&#160;跨应用事务</text>
+</g>
+
+<g id="n&#45;W6" class="node">
+<title>W6</title>
+<path fill="#ffffff" stroke="#abbfcc" stroke-width="1.3" d="M500.67,-235.2C500.67,-235.2 351.87,-235.2 351.87,-235.2 345.87,-235.2 339.87,-229.2 339.87,-223.2 339.87,-223.2 339.87,-196.8 339.87,-196.8 339.87,-190.8 345.87,-184.8 351.87,-184.8 351.87,-184.8 500.67,-184.8 500.67,-184.8 506.67,-184.8 512.67,-190.8 512.67,-196.8 512.67,-196.8 512.67,-223.2 512.67,-223.2 512.67,-229.2 506.67,-235.2 500.67,-235.2"/>
+<text xml:space="preserve" text-anchor="middle" x="426.27" y="-205.8" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13.1" fill="#223e4e">W6 &#160;&#160;&#160;长任务与无障碍</text>
+</g>
+
+<g id="n&#45;Z1" class="node">
+<title>Z1</title>
+<path fill="#ffffff" stroke="#abbfcc" stroke-width="1.3" d="M251.67,-142.8C251.67,-142.8 102.87,-142.8 102.87,-142.8 96.87,-142.8 90.87,-136.8 90.87,-130.8 90.87,-130.8 90.87,-104.4 90.87,-104.4 90.87,-98.4 96.87,-92.4 102.87,-92.4 102.87,-92.4 251.67,-92.4 251.67,-92.4 257.67,-92.4 263.67,-98.4 263.67,-104.4 263.67,-104.4 263.67,-130.8 263.67,-130.8 263.67,-136.8 257.67,-142.8 251.67,-142.8"/>
+<text xml:space="preserve" text-anchor="middle" x="177.27" y="-113.4" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13.1" fill="#223e4e">Z1 &#160;&#160;&#160;反馈速度与成本</text>
+</g>
+
+<g id="n&#45;Z2" class="node">
+<title>Z2</title>
+<path fill="#ffffff" stroke="#abbfcc" stroke-width="1.3" d="M1037.67,-142.8C1037.67,-142.8 888.87,-142.8 888.87,-142.8 882.87,-142.8 876.87,-136.8 876.87,-130.8 876.87,-130.8 876.87,-104.4 876.87,-104.4 876.87,-98.4 882.87,-92.4 888.87,-92.4 888.87,-92.4 1037.67,-92.4 1037.67,-92.4 1043.67,-92.4 1049.67,-98.4 1049.67,-104.4 1049.67,-104.4 1049.67,-130.8 1049.67,-130.8 1049.67,-136.8 1043.67,-142.8 1037.67,-142.8"/>
+<text xml:space="preserve" text-anchor="middle" x="963.27" y="-113.4" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13.1" fill="#223e4e">Z2 &#160;&#160;&#160;控制与隐私复核</text>
+</g>
+
+<g id="n&#45;Z3" class="node">
+<title>Z3</title>
+<path fill="#ffffff" stroke="#abbfcc" stroke-width="1.3" d="M500.67,-142.8C500.67,-142.8 351.87,-142.8 351.87,-142.8 345.87,-142.8 339.87,-136.8 339.87,-130.8 339.87,-130.8 339.87,-104.4 339.87,-104.4 339.87,-98.4 345.87,-92.4 351.87,-92.4 351.87,-92.4 500.67,-92.4 500.67,-92.4 506.67,-92.4 512.67,-98.4 512.67,-104.4 512.67,-104.4 512.67,-130.8 512.67,-130.8 512.67,-136.8 506.67,-142.8 500.67,-142.8"/>
+<text xml:space="preserve" text-anchor="middle" x="426.27" y="-113.4" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13.1" fill="#223e4e">Z3 &#160;&#160;&#160;任务质量对照</text>
+</g>
+
+<g id="n&#45;G" class="node">
+<title>G</title>
+<path fill="#163c43" stroke="#163c43" stroke-width="1.3" d="M884.67,-50.4C884.67,-50.4 735.87,-50.4 735.87,-50.4 729.87,-50.4 723.87,-44.4 723.87,-38.4 723.87,-38.4 723.87,-12 723.87,-12 723.87,-6 729.87,0 735.87,0 735.87,0 884.67,0 884.67,0 890.67,0 896.67,-6 896.67,-12 896.67,-12 896.67,-38.4 896.67,-38.4 896.67,-44.4 890.67,-50.4 884.67,-50.4"/>
+<text xml:space="preserve" text-anchor="middle" x="810.27" y="-21" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13.1" fill="#fffefe">G &#160;&#160;&#160;完整能力汇合 AND</text>
+</g>
+</g>
+</svg>
