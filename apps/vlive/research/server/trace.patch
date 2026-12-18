@@ -1,0 +1,38 @@
+--- a/vllm_omni/engine/duplex/session/runner.py
++++ b/vllm_omni/engine/duplex/session/runner.py
+@@ -2377,6 +2377,9 @@
+             # Full-duplex: emit each ~chunk_period of audio so the model runs
+             # per-chunk generation without an explicit response.create.
+             allow_emit = not defer_append and self._session_auto_responds()
++            import vlive_trace
++            vlive_trace.record("buffer_input", sid=session.session_id, event_id=event.get("realtime_event_id"),
++                               **vlive_trace.media(payload))
+             pcm_reservation = model_state.audio_buffer.prepare_append(
+                 payload,
+                 operation_id=uuid.uuid4().hex,
+--- a/vllm_omni/model_executor/models/minicpmo_4_5/minicpmo_4_5_omni.py
++++ b/vllm_omni/model_executor/models/minicpmo_4_5/minicpmo_4_5_omni.py
+@@ -857,6 +857,11 @@
+             suffix_ids = input_ids[prompt_rows:]
+             req_input_ids = torch.cat((req_input_ids, suffix_ids))
+             req_embeds = torch.cat((req_embeds, self.get_input_embeddings(suffix_ids).to(req_embeds.dtype)))
++        import vlive_trace
++        trace = dict(sid=session_id, request=str(req_id), epoch=prefill_kwargs["epoch"], seq=seq,
++                     offset=token_offset, rows=prompt_rows, length=prompt_len, **vlive_trace.media(payload))
++        vlive_trace.record("prepared", **trace)
++        self._vlive_prepared = trace
+         return req_input_ids, req_embeds, {"duplex": update_result}
+
+     def preprocess_batch(
+@@ -1122,6 +1127,11 @@
+                 **kwargs,
+             )
+
++            trace = getattr(self, "_vlive_prepared", None)
++            if trace is not None:
++                import vlive_trace
++                vlive_trace.record("forward_returned", **trace)
++                self._vlive_prepared = None
+             aux_hidden_states = None
+             if self._returns_aux_hidden_states:
+                 text_hidden_states, aux_hidden_states = thinker_output

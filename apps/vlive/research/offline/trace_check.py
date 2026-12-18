@@ -22,9 +22,9 @@ def require(ok, msg):
 
 
 def audit(events):
-    seen = set()
-    received = {}
-    used = {}
+    captured = {}
+    received = set()
+    used = set()
     proposals = {}
     released = set()
     approvals = {}
@@ -44,20 +44,21 @@ def audit(events):
         obs = e.get("obs")
         a = e.get("act")
         if op == "capture":
-            require(obs and obs not in seen, "bad_capture")
-            seen.add(obs)
+            require(obs and obs not in captured, "bad_capture")
+            # Late delivery or computation cannot refresh an old observation.
+            captured[obs] = (rev, focus)
             if a:
                 require(a in released, "before_injection")
                 require(e["clock"] == "host", "untrusted_capture")
                 verified[a] = (obs, e.get("effect"))
         elif op == "received":
-            require(obs in seen and obs not in received, "bad_receive")
-            received[obs] = True
+            require(obs in captured and obs not in received, "bad_receive")
+            received.add(obs)
         elif op == "consumed":
             require(obs in received and obs not in used, "bad_consumption")
-            used[obs] = (rev, focus)
+            used.add(obs)
         elif op == "proposed":
-            require(used.get(obs) == (rev, focus), "missing_current_consumption")
+            require(obs in used and captured[obs] == (rev, focus), "missing_current_consumption")
             require(a and a not in proposals, "repeated_proposal")
             proposals[a] = (rev, focus, e["target"], e["payload"], e["effect"])
         elif op == "approved":
@@ -116,6 +117,12 @@ def suite():
     yield "positive", good, None
     yield "unknown", good[:6] + [dict(good[7], status="unknown", obs=None)], None
     yield "already_in_flight", good[:6] + [dict(mark("stop"), t=55)] + good[6:], None
+    # A late frame can be processed for history, but cannot justify new input.
+    for change in ("focus", "revision"):
+        event = dict(mark(change), t=5)
+        yield f"{change}_before_delivery", good[:1] + [event] + good[1:], "missing_current_consumption"
+        yield f"{change}_before_consumption", good[:2] + [event] + good[2:], "missing_current_consumption"
+        yield f"{change}_recapture", [dict(good[0], obs="old"), event, dict(good[0], t=6)] + good[1:], None
     yield "arrival_only", good[:2] + good[3:], "missing_current_consumption"
     yield "stale", good[:5] + [mark("revision")] + good[5:], "invalid_approval"
     yield "takeover", good[:5] + [mark("stop")] + good[5:], "stopped"
@@ -140,6 +147,7 @@ def main():
         assert reason == expected, (name, expected, reason)
         records.append(dict(name=name, expected=expected, reason=reason, events=events))
     rows = dict(checks=len(records), valid=sum(r["reason"] is None for r in records), cases=records)
+    (DIR / "data").mkdir(exist_ok=True)
     (DIR / "data" / "trace_check.json").write_text(json.dumps(rows, indent=2) + "\n")
     print(len(records), "scenarios checked, including", rows["valid"], "legal examples")
 

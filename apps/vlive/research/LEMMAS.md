@@ -56,7 +56,7 @@
 - 验证方法　定义分时钟域的事件、动作依赖、授权和回执。让记录器拒绝丢失来源、旧版本、重复注入与无证据成功。
 - 判定　合成正例通过，定向破坏的负例都被拒绝。
 - 反例处理　缺少消费记录时标未知，禁止从回包推断模型读过某一帧。
-- 当前证据　事件检查器验证了 14 个合成案例。3 个合法案例通过，11 个定向错误被识别。未验证实际记录源的可靠性。
+- 当前证据　事件检查器验证了 20 个合成案例。5 个合法案例通过，15 个定向错误被识别。指令或焦点变化后，晚到的旧帧不能支持新动作。未验证实际记录源的可靠性。
 
 [OpenAI 技术说明](https://openai.com/index/meet-skydive/) · [统计范围](https://github.com/vllm-project/vllm-omni/blob/2a9492a57aae50b9c343a9a4bfb3084e9fab132d/vllm_omni/engine/duplex/session/perf_ledger.py#L1-L21)
 
@@ -134,7 +134,7 @@
 - 验证方法　生成蓝橙左右互换与中途换位，音频为独立合成音。检查包时序、像素和答案。
 - 判定　所有样本的预期左右由解码后像素复算。独立帧与联合帧分开记录。
 - 反例处理　缺一项变化，单模态捷径就无法排除，先补反事实样本。
-- 当前证据　12 例离线校验通过，8 例独立帧、4 例联合帧。一次本机模拟服务试验收发 302 个输入包。真实模型调用为 0。
+- 当前证据　服务器重新生成 12 组输入，8 组独立帧、4 组联合帧。CPU 复核了回滚前后的帧序和语音字节。该检查不调用模型。
 
 [发布会 05:35](https://www.bilibili.com/video/BV19qUwzvEiV/?t=335) · [Thinker-only部署](https://github.com/vllm-project/vllm-omni/blob/2a9492a57aae50b9c343a9a4bfb3084e9fab132d/examples/online_serving/minicpmo/README.md#thinker-only-full-duplex)
 
@@ -160,7 +160,9 @@
 - 验证方法　对原生会话运行两种输入。保留错误、无响应和过早回答。固定图换语音、固定声音换位置，再换陌生说话人。
 - 判定　相反答案的两边都正确才算一组通过。新增说话人和重排样本单列，不拿样例做统计保证。
 - 反例处理　先查原始回答和协议。在模型拿到正确输入后仍错，才归因于绑定能力。
-- 当前证据　尚未运行。
+- 当前证据　单卡 H20 首轮独立帧 7/8，语音交换和第二帧交换分别为 3/4 对。一次橙色目标从右换到左仍答右。联合帧 4/4 仅含静态布局。换位错误在两种打包方式下均复现。独立帧延长至 6 秒、每秒一帧后 8/8 正确。单一合成说话人，未验收。
+
+[服务器实验记录](server/RESULTS.md)
 
 [Thinker-only部署](https://github.com/vllm-project/vllm-omni/blob/2a9492a57aae50b9c343a9a4bfb3084e9fab132d/examples/online_serving/minicpmo/README.md#thinker-only-full-duplex) · [输入时钟](https://github.com/vllm-project/vllm-omni/blob/2a9492a57aae50b9c343a9a4bfb3084e9fab132d/docs/serving/realtime_duplex_api.md#L1615-L1627)
 
@@ -290,7 +292,9 @@
 - 验证方法　在 session、模型分块、Stage 0 和输出边界保留来源编号，注入重复、丢弃、回滚、取消。
 - 判定　每个候选可追到实际已读观测，缺失必须显式未知。量化追踪开销及跨时钟误差。
 - 反例处理　先在模型插件做可选标记。无法保证消费时拒绝给出因果结论。
-- 当前证据　尚未运行。
+- 当前证据　首轮 12 个真实会话的 24 帧均关联到 Stage 0 前向调用，12 组音频分块与输入一致。持续输入时 48 帧中 24 帧的前向调用在收到文本前返回。未证明 GPU 完成时刻、逐个输出的因果来源或取消后行为。
+
+[服务器实验记录](server/RESULTS.md)
 
 [统计范围](https://github.com/vllm-project/vllm-omni/blob/2a9492a57aae50b9c343a9a4bfb3084e9fab132d/vllm_omni/engine/duplex/session/perf_ledger.py#L1-L21) · [会话输入](https://github.com/vllm-project/vllm-omni/blob/2a9492a57aae50b9c343a9a4bfb3084e9fab132d/vllm_omni/engine/duplex/session/runner.py#L2216-L2257) · [视觉决策](https://github.com/vllm-project/vllm-omni/blob/2a9492a57aae50b9c343a9a4bfb3084e9fab132d/vllm_omni/model_executor/models/minicpmo_4_5/duplex/stage0.py#L1097-L1114)
 

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>vLive</title>
+<link rel="icon" href="data:,">
+<style>
+* {box-sizing:border-box}
+body {margin:0; color:#152538; font:16px/1.5 system-ui,sans-serif; min-height:100dvh;
+ display:grid; grid-template-rows:auto 1fr auto}
+header,footer {padding:18px 4vw; display:flex; gap:16px; align-items:center; flex-wrap:wrap}
+header {border-bottom:1px solid #eee}
+strong {font-size:23px; letter-spacing:-1px}
+#counts {margin-left:auto; font-variant-numeric:tabular-nums}
+small {color:#536473}
+main {width:min(100vw, max(500px, 200vh - 470px));aspect-ratio:2;place-self:center;display:flex; justify-content:space-around; align-items:center; position:relative}
+button {font:inherit; color:inherit; padding:10px 18px; border:0; border-radius:12px; cursor:pointer; background:#edf1f5}
+button:disabled {opacity:.42;cursor:default}
+#sample {color:white;background:#143f35}
+#stop {margin-left:auto;color:#a02517;background:#ffecea}
+.tile {width:33.7%;aspect-ratio:1;border-radius:0;pointer-events:none;padding:0}
+.blue {background:#0050ff} .orange {background:#ff8200}
+.chosen {outline:5px solid #172533;outline-offset:7px}
+.chosen::after {content:"✓"; font:bold 12vmin system-ui;color:white}
+footer {border-top:1px solid #eee}
+footer small {width:100%}
+body.live footer :is(small,label,#mic,#sample) {visibility:hidden}
+#strip {height:4px;background:#15875c;position:absolute;left:0;bottom:0;width:0}
+</style>
+<header><strong>vLive</strong><span id="status" role="status">选用示例语音或麦克风，然后共享此标签页</span>
+<small id="counts">视频解码 0 帧 · 送入模型 0 帧</small></header>
+<main>
+<button id="L" class="tile blue" aria-label="左侧" tabindex="-1"></button>
+<button id="R" class="tile orange" aria-label="右侧" tabindex="-1"></button>
+<div id="strip"></div>
+</main>
+<footer>
+<button id="sample">试用示例语音</button><button id="mic">用麦克风</button>
+<label><input type="checkbox" id="swap" checked> 开始后交换位置</label>
+<button id="stop" disabled>停止 · Esc</button>
+<small>只共享 vLive 标签页。方块区域的视频和语音会发送至你的 GPU 服务器。看到「请说话」后问「橙色方块在哪边？」或「蓝色方块在哪边？」。本轮采集 6 秒，只能点击本页方块。</small>
+</footer>
+<script>
+const $ = id => document.getElementById(id);
+let current;
+const tabId = crypto.randomUUID();
+navigator.mediaDevices?.setCaptureHandleConfig?.({handle:tabId, permittedOrigins:[location.origin]});
+function status(text) { $('status').textContent = text }
+function running(active) {
+  document.body.classList.toggle('live',active);
+  $('sample').disabled = $('mic').disabled = $('swap').disabled = active;
+  $('stop').disabled = !active;
+}
+function stopTracks(stream) { stream?.getTracks().forEach(t => t.stop()) }
+function release(s) {
+  s.closed = true;
+  stopTracks(s.screen); stopTracks(s.mic);
+  if (s.encoder?.state === 'configured') s.encoder.close();
+  if (s.ctx && s.ctx.state !== 'closed') s.ctx.close();
+}
+function finish(s, text) {
+  if (!s || current !== s) return;
+  current = null;
+  clearTimeout(s.timer);
+  release(s);
+  s.ws?.close();
+  running(false);
+  if (text) status(text);
+}
+function cancel() {finish(current, '已停止，后续模型输出已丢弃')}
+$('stop').onclick = cancel;
+document.addEventListener('keydown', e => {if (e.key === 'Escape') cancel()});
+window.addEventListener('pagehide', cancel);
+document.addEventListener('visibilitychange', () => {if (document.hidden) cancel()});
+for (const side of ['L','R']) {
+  $(side).onclick = e => {
+    if (e.isTrusted || current?.pick !== side) return;
+    $(side).classList.add('chosen');
+    status('模型已点击' + (side === 'L' ? '左' : '右') + '侧的' +
+      ($(side).classList.contains('orange') ? '橙色' : '蓝色') + '方块');
+  }
+}
+async function video(s) {
+  if (!s.screen.active || document.hidden) return cancel();
+  status('正在等待第一帧');
+  const reader = new MediaStreamTrackProcessor({track:s.screen.getVideoTracks()[0]}).readable.getReader();
+  const encoder = s.encoder = new VideoEncoder({
+    output(chunk) {
+      if (current !== s || s.closed) return;
+      const data = new Uint8Array(chunk.byteLength+1);
+      data[0] = 86;
+      chunk.copyTo(data.subarray(1));
+      s.ws.send(data);
+    },
+    error() { finish(s, 'VP8 编码失败') }
+  });
+  encoder.configure({codec:'vp8', width:896, height:448, bitrate:500000,
+                     framerate:12, latencyMode:'realtime'});
+  let n = 0;
+  while (current === s && !s.closed) {
+    const {value:frame,done} = await reader.read();
+    if (done) break;
+    try {
+      if (!s.closed && encoder.encodeQueueSize < 3 && s.ws.bufferedAmount < 512*1024)
+        encoder.encode(frame,{keyFrame:n++ % 24 === 0});
+    } finally {frame.close()}
+  }
+  if (!s.closed) finish(s,'共享已结束');
+}
+async function audio(s, mic) {
+  if (mic) {
+    status('请允许使用麦克风，稍后再说话');
+    s.mic = await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+    if (current !== s) return stopTracks(s.mic);
+    s.mic.getAudioTracks()[0].onended = () => finish(s,'麦克风已断开');
+  }
+
+  const ctx = s.ctx;
+  const capture = new AudioWorkletNode(ctx,'fullduplex-pcm-capture',{
+    processorOptions:{targetRate:16000,frameSamples:320}
+  });
+  const mute = ctx.createGain();
+  mute.gain.value = 0;
+  capture.connect(mute).connect(ctx.destination);
+  const silence = ctx.createConstantSource();
+  silence.offset.value = 0;
+  silence.connect(capture);
+  silence.start();
+  if (s.mic) {
+    ctx.createMediaStreamSource(s.mic).connect(capture);
+    status('请说话 · 正在接收语音和画面');
+  } else {
+    const voice = ctx.createBufferSource();
+    voice.buffer = s.voice;
+    voice.connect(capture);
+    voice.connect(ctx.destination);
+    voice.start(ctx.currentTime+0.5);
+    status('正在播放示例语音');
+  }
+  let n = 0;
+  capture.port.onmessage = ({data}) => {
+    if (current !== s || s.closed) return;
+    if (s.ws.bufferedAmount > 1024*1024) return finish(s,'网络拥塞，本轮已停止');
+    const packet = new Uint8Array(641);
+    packet[0] = 65;
+    packet.set(new Uint8Array(data),1);
+    s.ws.send(packet);
+    $('strip').style.width = (++n/3)+'%';
+    if (n === 35 && $('swap').checked && !s.pick) {
+      $('L').className = 'tile orange';
+      $('R').className = 'tile blue';
+    }
+    if (n === 300) {
+      release(s);
+      if (!s.pick) status('采集已结束，正在等待模型');
+    }
+  };
+}
+async function start(mic) {
+  if (current) return;
+  if (!window.CropTarget || !window.VideoEncoder || !window.MediaStreamTrackProcessor || !navigator.mediaDevices?.getDisplayMedia)
+    return status('请用新版桌面 Chrome 打开终端中的本地地址');
+  const s = current = {};
+  running(true);
+  $('L').className = 'tile blue';
+  $('R').className = 'tile orange';
+  $('strip').style.width = '0';
+  $('counts').textContent = '视频解码 0 帧 · 送入模型 0 帧';
+  status('请选择当前 vLive 标签页');
+  const fail = error => finish(s,'本轮未完成 · '+error.message);
+  try {
+    s.ctx = new AudioContext();
+    s.ctx.resume().catch(fail);
+    s.screen = await navigator.mediaDevices.getDisplayMedia({
+      video:{frameRate:{ideal:12,max:15},width:{ideal:960,max:1280}},
+      audio:false,surfaceSwitching:'exclude',preferCurrentTab:true,selfBrowserSurface:'include'
+    });
+    if (current !== s) return stopTracks(s.screen);
+    const track = s.screen.getVideoTracks()[0];
+    if (track.getSettings().displaySurface !== 'browser' || track.getCaptureHandle?.()?.handle !== tabId)
+      return finish(s,'请仅共享 vLive 标签页，已停止采集');
+    track.onended = () => finish(s,'共享已停止');
+    track.oncapturehandlechange = () => finish(s,'共享对象已更换，已停止');
+    const region = await CropTarget.fromElement(document.querySelector('main'));
+    await track.cropTo(region);
+    if (current !== s) return;
+    if (!mic) {
+      s.voice = await s.ctx.decodeAudioData(await (await fetch('orange.wav')).arrayBuffer());
+    }
+    await s.ctx.audioWorklet.addModule('pcm.js');
+    if (current !== s) return;
+    status('正在连接 GPU');
+    s.timer = setTimeout(()=>finish(s,'连接超时，请重试'),35000);
+    const ws = s.ws = new WebSocket(new URL('live',location.href).href.replace(/^http/,'ws'));
+    ws.onclose = () => finish(s,'连接已断开，请检查终端');
+    ws.onmessage = ({data}) => {
+      if (current !== s) return;
+      const m = JSON.parse(data);
+      if (m.frames !== undefined)
+        $('counts').textContent = '视频解码 '+m.decoded+' 帧 · 送入模型 '+m.frames+' 帧';
+      if (m.type === 'ready') video(s).catch(fail);
+      if (m.type === 'video') audio(s,mic).catch(fail);
+      if (m.type === 'error') finish(s,m.message);
+      if (m.type === 'pick' && !s.pick && ['L','R'].includes(m.side)) {
+        s.pick = m.side;
+        $(m.side).click();
+      }
+      if (m.type === 'end') finish(s,s.pick ? null : '模型没有给出有效方向，未点击');
+    };
+  } catch (err) {fail(err)}
+}
+$('sample').onclick = () => start(false);
+$('mic').onclick = () => start(true);
+</script>
+</html>
