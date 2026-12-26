@@ -10,7 +10,7 @@ from typing import Protocol
 
 from aiohttp import WSMsgType, web
 
-from .executor import Executor
+from .demo.executor import Executor
 
 
 class Provider(Protocol):
@@ -150,7 +150,7 @@ def application(root: Path, executor: Provider, token: str) -> web.Application:
 
 
 async def run(root: Path, port: int) -> None:
-    from .macos import OrderForm
+    from .demo.form import OrderForm
 
     form = OrderForm()
     executor = Executor(form)

@@ -1,10 +1,14 @@
-# vLive macOS window adapter
+# vLive desktop bridge and AppKit demo
 
-This experiment connects the [Web preview's JobScreen](https://github.com/lisawocado/vllm-omni/blob/327a46dd58e45a90854143460f0c1ac064508918/apps/vlive/web/tasks/job/task.mjs)
+This experiment connects the [Web preview's JobScreen](https://github.com/lisawocado/vllm-omni/blob/b0bbd7e13eb1876116bb8cebf12f2bee48e18778/apps/vlive/web/tasks/job/task.mjs)
 to a native AppKit order form. It exercises the desktop adapter proposed in
 [#12492](https://github.com/vllm-project/vllm-omni/issues/12492) without a model or microphone.
 
-The agent owns exactly one test window with two editable fields and no submit
+The loopback server lives in [serve.py](serve.py) and injects [bridge.js](bridge.js).
+The [demo](demo/) contains the AppKit form and its executor. For a separate
+read-only TextEdit provider, see [#13129](https://github.com/vllm-project/vllm-omni/pull/13129).
+
+The demo owns exactly one test window with two editable fields and no submit
 button. It renders its own content view and changes its own controls. It never
 requests Screen Recording or Accessibility permission. Selecting another app,
 global input monitoring, speech interruption and streaming inference are outside
@@ -20,14 +24,14 @@ access to the test form. Only use sample data.
 python3 -m venv .venv-desktop
 source .venv-desktop/bin/activate
 python -m pip install -r apps/vlive/desktop/requirements.txt pytest
-git fetch --no-tags https://github.com/lisawocado/vllm-omni.git 327a46dd58e45a90854143460f0c1ac064508918
+git fetch --no-tags https://github.com/lisawocado/vllm-omni.git b0bbd7e13eb1876116bb8cebf12f2bee48e18778
 git worktree add --detach ../vlive-preview FETCH_HEAD
 export WEB_ROOT=../vlive-preview/apps/vlive/web
 
 npm install --prefix "$VIRTUAL_ENV" playwright
 export NODE_PATH="$VIRTUAL_ENV/node_modules"
 "$NODE_PATH/.bin/playwright" install chromium
-node apps/vlive/desktop/smoke.cjs "$WEB_ROOT"
+node tests/apps/vlive/smoke.cjs "$WEB_ROOT"
 ```
 
 Leave the form alone while the script runs. Chromium selects **Browser job**

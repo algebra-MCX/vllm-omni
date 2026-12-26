@@ -8,8 +8,8 @@ from pathlib import Path
 import pytest
 from aiohttp import WSMsgType, WSServerHandshakeError, test_utils
 
-from apps.vlive.desktop import executor
-from apps.vlive.desktop.executor import Executor, Field
+from apps.vlive.desktop.demo import executor
+from apps.vlive.desktop.demo.executor import Executor, Field
 from apps.vlive.desktop.serve import application
 
 pytestmark = [pytest.mark.core_model, pytest.mark.cpu]
@@ -161,7 +161,7 @@ def test_appkit_revocation(event):
     import AppKit
     from Foundation import NSNotificationCenter
 
-    from apps.vlive.desktop.macos import OrderForm
+    from apps.vlive.desktop.demo.form import OrderForm
 
     form = OrderForm()
     try:
