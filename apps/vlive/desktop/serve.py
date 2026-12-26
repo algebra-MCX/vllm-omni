@@ -1,0 +1,109 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: Copyright contributors to the vLLM-Omni project
+"""Serve a trusted vLive Web checkout with one local tabCall binding."""
+
+import argparse
+import asyncio
+import json
+import secrets
+from pathlib import Path
+
+from aiohttp import WSMsgType, web
+
+from .executor import Executor
+
+
+def application(root: Path, executor: Executor, token: str) -> web.Application:
+    index = (root / "index.html").read_text(encoding="utf-8")
+    script = Path(__file__).with_name("bridge.js").read_text(encoding="utf-8")
+    if "<head>" not in index or not (root / "tasks/job/task.mjs").is_file():
+        raise ValueError("Expected a vLive Web checkout with JobScreen")
+    index = index.replace("<head>", f"<head><script>{script}</script>", 1)
+
+    async def home(request: web.Request) -> web.Response:
+        return web.Response(text=index, content_type="text/html", headers={"X-Frame-Options": "DENY"})
+
+    claimed = False
+
+    async def bridge(request: web.Request) -> web.WebSocketResponse:
+        nonlocal claimed
+        if request.transport is None:
+            raise web.HTTPForbidden()
+        port = request.transport.get_extra_info("sockname")[1]
+        if request.host != f"127.0.0.1:{port}" or request.headers.get("Origin") != f"http://127.0.0.1:{port}":
+            raise web.HTTPForbidden()
+        ws = web.WebSocketResponse(max_msg_size=16384, heartbeat=15)
+        await ws.prepare(request)
+        try:
+            auth = await ws.receive(timeout=5)
+        except asyncio.TimeoutError:
+            return await close_unpaired(ws)
+        if claimed or auth.type != WSMsgType.TEXT or not secrets.compare_digest(auth.data.encode(), token.encode()):
+            return await close_unpaired(ws)
+        claimed = True
+        try:
+            async for msg in ws:
+                if msg.type != WSMsgType.TEXT:
+                    break
+                try:
+                    data = json.loads(msg.data)
+                    if not isinstance(data, list) or len(data) != 2:
+                        raise ValueError("expected [method, argument]")
+                    method, arg = data
+                    reply = executor.call(method, arg)
+                except ValueError as exc:
+                    reply = {"error": str(exc)}
+                await ws.send_json(reply)
+                if executor.revoked:
+                    break
+        finally:
+            executor.revoke()
+        return ws
+
+    async def close_unpaired(ws: web.WebSocketResponse) -> web.WebSocketResponse:
+        await ws.close(code=1008)
+        return ws
+
+    async def asset(request: web.Request) -> web.FileResponse:
+        path = (root / request.match_info["path"]).resolve()
+        if not path.is_relative_to(root.resolve()) or path.suffix not in {".js", ".mjs"} or not path.is_file():
+            raise web.HTTPNotFound()
+        return web.FileResponse(path)
+
+    app = web.Application()
+    app.router.add_get("/", home)
+    app.router.add_get("/_desktop", bridge)
+    app.router.add_get("/{path:.*}", asset)
+    return app
+
+
+async def run(root: Path, port: int) -> None:
+    from .macos import OrderForm
+
+    form = OrderForm()
+    executor = Executor(form)
+    token = secrets.token_urlsafe(32)
+    runner = web.AppRunner(application(root, executor, token), access_log=None, shutdown_timeout=1)
+    await runner.setup()
+    try:
+        await web.TCPSite(runner, "127.0.0.1", port).start()
+        print(f"http://127.0.0.1:{runner.addresses[0][1]}/#{token}", flush=True)
+        notified = False
+        while form.window.isVisible():
+            executor.poll()
+            if executor.revoked and not notified:
+                notified = True
+                form.window.setTitle_("vLive · Control revoked · Close to quit")
+            await asyncio.sleep(0.01)
+    finally:
+        executor.revoke()
+        await runner.cleanup()
+        form.close()
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--web-root", type=Path, required=True)
+    parser.add_argument("--port", type=int, default=0)
+    args = parser.parse_args()
+    asyncio.run(run(args.web_root, args.port))
