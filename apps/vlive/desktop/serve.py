@@ -1,6 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: Copyright contributors to the vLLM-Omni project
-"""Serve a trusted vLive Web checkout with one local tabCall binding."""
 
 import argparse
 import asyncio
@@ -102,7 +101,7 @@ async def run(root: Path, port: int) -> None:
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description="Serve a trusted vLive Web checkout with one local tabCall binding.")
     parser.add_argument("--web-root", type=Path, required=True)
     parser.add_argument("--port", type=int, default=0)
     args = parser.parse_args()

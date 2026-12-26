@@ -1,6 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: Copyright contributors to the vLLM-Omni project
-"""Exercise the vLive window adapter without AppKit, a model or a Web checkout."""
 
 import asyncio
 from dataclasses import replace
@@ -117,7 +116,7 @@ def test_local_pairing_and_disconnect(tmp_path: Path):
     (tmp_path / "index.html").write_text("<head></head>")
     module = tmp_path / "tasks/job/task.mjs"
     module.parent.mkdir(parents=True)
-    module.write_text("// JobScreen")
+    module.write_text("export class JobScreen {}")
     client = Executor(Form())
 
     async def exercise():
@@ -155,7 +154,6 @@ def test_local_pairing_and_disconnect(tmp_path: Path):
 
 @pytest.mark.parametrize("event", ["escape", "mouse", "focus", "close"])
 def test_appkit_revocation(event):
-    """Opt in on a Mac with a window server. No global input injection."""
     import os
 
     if os.environ.get("VLIVE_TEST_APPKIT") != "1":

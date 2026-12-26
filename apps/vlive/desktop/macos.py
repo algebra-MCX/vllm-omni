@@ -1,6 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: Copyright contributors to the vLLM-Omni project
-"""AppKit test target. Capture and input are confined to our own window."""
 
 import AppKit
 import objc
@@ -32,7 +31,6 @@ class OrderForm:
             self.inputs[name] = field
         window.center()
         window.orderFrontRegardless()
-        # The browser can remain in front until the user enters our window.
         self.allowed = True
         self.observer = NSNotificationCenter.defaultCenter().addObserverForName_object_queue_usingBlock_(
             AppKit.NSWindowDidResignKeyNotification, window, None, self._lost_focus
@@ -46,7 +44,6 @@ class OrderForm:
         self.window.close()
 
     def poll_control(self) -> bool:
-        """Drain pending local events before accepting another action."""
         app = AppKit.NSApp()
         with objc.autorelease_pool():
             while event := app.nextEventMatchingMask_untilDate_inMode_dequeue_(

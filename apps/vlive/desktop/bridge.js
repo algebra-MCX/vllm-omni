@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // SPDX-FileCopyrightText: Copyright contributors to the vLLM-Omni project
 
-// The preview registers Browser job only if tabCall exists before main.mjs.
 (() => {
   const token = location.hash.slice(1);
   if (!token || window !== window.top) return;

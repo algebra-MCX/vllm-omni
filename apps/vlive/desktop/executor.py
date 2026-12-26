@@ -1,6 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: Copyright contributors to the vLLM-Omni project
-"""The four tabCall operations for one locally granted window."""
 
 from dataclasses import dataclass
 from time import monotonic
@@ -30,8 +29,6 @@ def refused(reason: str) -> dict:
 
 
 class Executor:
-    """One grant per process. An observation can authorize at most one edit."""
-
     def __init__(self, window: Window):
         self.window = window
         self.opened = False
@@ -44,7 +41,6 @@ class Executor:
         self.source = ()
 
     def poll(self) -> None:
-        # Drain local input even when several socket messages arrive in one tick.
         if not self.window.poll_control():
             self.revoke()
 
