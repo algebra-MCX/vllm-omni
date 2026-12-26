@@ -13,12 +13,18 @@ class OrderForm:
         app = AppKit.NSApplication.sharedApplication()
         app.setActivationPolicy_(AppKit.NSApplicationActivationPolicyAccessory)
         app.finishLaunching()
-        style = AppKit.NSWindowStyleMaskTitled | AppKit.NSWindowStyleMaskClosable
-        window = self.window = AppKit.NSWindow.alloc().initWithContentRect_styleMask_backing_defer_(
+        style = (
+            AppKit.NSWindowStyleMaskTitled
+            | AppKit.NSWindowStyleMaskClosable
+            | AppKit.NSWindowStyleMaskNonactivatingPanel
+        )
+        window = self.window = AppKit.NSPanel.alloc().initWithContentRect_styleMask_backing_defer_(
             ((0, 0), (480, 196)), style, AppKit.NSBackingStoreBuffered, False
         )
         window.setTitle_("vLive · Test order · Click here to take over")
+        window.setHidesOnDeactivate_(False)
         window.setReleasedWhenClosed_(False)
+        window.setBecomesKeyOnlyIfNeeded_(True)
         self.view = window.contentView()
         self.inputs = {}
         for name, y in (("Name", 119), ("City", 61)):

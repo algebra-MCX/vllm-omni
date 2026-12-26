@@ -168,6 +168,10 @@ def test_appkit_revocation(event):
         client = Executor(form)
         client.call("open")
         client.call("look")
+        assert not form.window.isKeyWindow()
+        assert client.call("act", EDIT)["result"] == "updated Name"
+        client.call("look")
+        assert not form.window.isKeyWindow()
         if event == "escape":
             key = AppKit.NSEvent.keyEventWithType_location_modifierFlags_timestamp_windowNumber_context_characters_charactersIgnoringModifiers_isARepeat_keyCode_(
                 AppKit.NSEventTypeKeyDown, (0, 0), 0, 0, form.window.windowNumber(), None, "\x1b", "\x1b", False, 53
@@ -184,7 +188,7 @@ def test_appkit_revocation(event):
             )
         else:
             form.window.close()
-        assert client.call("act", EDIT)["over"]
-        assert form.fields()[0].value == ""
+        assert client.call("act", dict(EDIT, text="Paris"))["over"]
+        assert form.fields()[0].value == "Ada"
     finally:
         form.close()
