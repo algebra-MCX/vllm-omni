@@ -10,7 +10,7 @@ async function run() {
   assert.ok(document && webRoot);
   const browser = await chromium.launch();
   const server = spawn(process.env.PYTHON || 'python3',
-    ['-m', 'apps.vlive.desktop.preview', document, '--web-root', webRoot],
+    ['-m', 'apps.vlive.desktop.macos.preview', document, '--web-root', webRoot],
     { stdio: ['ignore', 'pipe', 'inherit'] });
   const timeout = setTimeout(() => server.kill(), 20000);
   try {

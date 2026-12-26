@@ -28,7 +28,7 @@ def recognize(snapshot):
 
 
 def settle(doc):
-    from apps.vlive.desktop.observe import UnavailableError
+    from apps.vlive.desktop.macos.observe import UnavailableError
 
     deadline = time.monotonic() + 3
     stable = None
@@ -49,7 +49,7 @@ def settle(doc):
 def test_observe(documents):
     import ApplicationServices
 
-    from apps.vlive.desktop.observe import Observer, attr
+    from apps.vlive.desktop.macos.observe import Observer, attr
 
     path, _, a, b = documents
     settle(a)
@@ -107,7 +107,7 @@ def test_preview(documents):
     import sys
     from pathlib import Path
 
-    from apps.vlive.desktop.observe import attr
+    from apps.vlive.desktop.macos.observe import attr
 
     path, _, a, b = documents
     settle(a)
@@ -123,7 +123,7 @@ def test_preview(documents):
 
 
 def test_static_window_after_barrier(documents):
-    from apps.vlive.desktop.observe import Observer
+    from apps.vlive.desktop.macos.observe import Observer
 
     path, _, a, _ = documents
     settle(a)
@@ -146,7 +146,7 @@ def test_static_window_after_barrier(documents):
 def test_control_during_capture(documents, connect, control):
     import asyncio
 
-    from apps.vlive.desktop.observe import Observer
+    from apps.vlive.desktop.macos.observe import Observer
 
     settle(documents[2])
     observer = Observer(documents[0])
@@ -184,7 +184,7 @@ def test_control_during_capture(documents, connect, control):
 def test_same_title_requires_new_grant(documents):
     import ApplicationServices
 
-    from apps.vlive.desktop.observe import Observer, attr
+    from apps.vlive.desktop.macos.observe import Observer, attr
 
     path, other_path, a, b = documents
     settle(a)
