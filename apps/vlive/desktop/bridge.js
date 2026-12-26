@@ -36,7 +36,6 @@
       socket.send(data);
     }
   });
-  // Control messages share the ordered socket but never wait for an image reply.
   globalThis.tabCall = Object.assign(call, {
     signal: lifetime.signal,
     interrupt: () => call('interrupt').catch(() => socket.close()),

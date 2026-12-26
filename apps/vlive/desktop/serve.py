@@ -33,7 +33,6 @@ async def serve_requests(ws: web.WebSocketResponse, provider: Provider) -> None:
     last_id = 0
 
     async def watch_control():
-        # Local takeover may arrive with no client request in progress.
         while not ws.closed and not provider.revoked:
             await asyncio.sleep(0.02)
         if not ws.closed:
@@ -74,7 +73,6 @@ async def serve_requests(ws: web.WebSocketResponse, provider: Provider) -> None:
                             break
                         last_id = request_id
                     elif last_id or not main_thread:
-                        # The original unnumbered form client is strictly sequential.
                         break
                     if method == "close":
                         provider.stop()
@@ -95,7 +93,6 @@ async def serve_requests(ws: web.WebSocketResponse, provider: Provider) -> None:
                 pass
             finally:
                 provider.stop()
-                # Reject pending browser promises before waiting for worker teardown.
                 await ws.close()
     finally:
         if main_thread:
