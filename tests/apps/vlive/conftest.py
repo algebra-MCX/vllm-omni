@@ -20,10 +20,11 @@ def documents(tmp_path, request):
     from apps.vlive.desktop.observe import Document, UnavailableError, attr
 
     a, b = tmp_path / "vLive-A.txt", tmp_path / "vLive-B.txt"
-    if getattr(request, "param", None) == "same-title":
+    case = getattr(request, "param", None)
+    if case == "same-title":
         b = tmp_path / "other" / a.name
         b.parent.mkdir()
-    a.write_text("Ada Paris")
+    a.write_text("Ada Paris\n" if case == "trailing-newline" else "Ada Paris")
     b.write_text("Banana London")
     documents = []
     try:
