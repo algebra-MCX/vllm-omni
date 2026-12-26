@@ -148,6 +148,7 @@ def test_control_during_capture(documents, connect, control):
 
     from apps.vlive.desktop.observe import Observer
 
+    settle(documents[2])
     observer = Observer(documents[0])
 
     async def exercise():
