@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="1390" viewBox="0 0 1160 1390" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">vLive / Desktop executor architecture</title><desc id="desc">Shared Web code calls one tabCall provider. The desktop bridge in draft PR 13125 drives an owned AppKit form. The proposed provider observes one user-selected window with ScreenCaptureKit and AX. Source binding and local revocation gate every edit.</desc>
+<defs>
+<marker id="a007456" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#007456"/></marker>
+<marker id="a1457b8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#1457b8"/></marker>
+<marker id="ab13636" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#b13636"/></marker>
+<marker id="a6942a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#6942a5"/></marker>
+<marker id="a0d707e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#0d707e"/></marker>
+<marker id="a284863" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#284863"/></marker>
+<marker id="a536b80" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#536b80"/></marker>
+</defs>
+<rect x="0" y="0" width="1160" height="1390" rx="0" fill="white" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="1160" height="8" rx="0" fill="#1457b8" stroke="none" stroke-width="2"/>
+<text x="40" y="65" fill="#102a43" font-size="42" font-weight="700" text-anchor="start" letter-spacing="-1.2" data-max="956">vLive  /  Desktop executor architecture</text>
+<rect x="878" y="32" width="242" height="32" rx="7" fill="#dcecff" stroke="none" stroke-width="2"/>
+<text x="999" y="54" fill="#1457b8" font-size="17" font-weight="700" text-anchor="middle" letter-spacing="0" data-max="230">RFC #13128   /   DESIGN</text>
+<text x="42" y="105" fill="#344f67" font-size="23" font-weight="400" text-anchor="start" letter-spacing="0" data-max="1080">A job targets a browser tab or one Mac window. Only the Mac agent can issue native input.</text>
+<g id="web-preview">
+<rect x="36" y="136" width="1088" height="274" rx="15" fill="#f2f6fa" stroke="#b8ccdb" stroke-width="2"/>
+<g transform="translate(58 154)"><path d="M1 3H27V23H1ZM1 9H27M6 6H7M11 6H12" fill="none" stroke="#284863" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="98" y="177" fill="#102a43" font-size="25" font-weight="700" text-anchor="start" letter-spacing="0" data-max="235">Web preview</text>
+<text x="300" y="176" font-family="Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#284863" data-max="335">apps/vlive/web/</text>
+<rect x="900" y="151" width="202" height="32" rx="7" fill="#e1ebf4" stroke="none" stroke-width="2"/>
+<text x="1001" y="173" fill="#284863" font-size="18" font-weight="700" text-anchor="middle" letter-spacing="0" data-max="190">WEB  ·  b0bbd7e</text>
+<rect x="56" y="198" width="451" height="113" rx="11" fill="white" stroke="#bccddb" stroke-width="2"/>
+<text x="76" y="231" font-family="Menlo,Consolas,monospace" font-size="22" font-weight="600" fill="#102a43" data-max="416">runtime/session.mjs</text>
+<text x="76" y="261" font-family="Menlo,Consolas,monospace" font-size="21" font-weight="600" fill="#284863" data-max="416">runtime/model_graph.mjs</text>
+<text x="76" y="292" fill="#344f67" font-size="21" font-weight="400" text-anchor="start" letter-spacing="0" data-max="410">Model connections and planning</text>
+<path d="M511 253L580 253" stroke="#284863" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-start="url(#a284863)" marker-end="url(#a284863)" />
+<rect x="585" y="198" width="519" height="113" rx="11" fill="white" stroke="#bccddb" stroke-width="2"/>
+<text x="605" y="231" font-family="Menlo,Consolas,monospace" font-size="22" font-weight="600" fill="#102a43" data-max="482">tasks/job/loop.mjs</text>
+<text x="605" y="261" font-family="Menlo,Consolas,monospace" font-size="21" font-weight="600" fill="#284863" data-max="482">tasks/job/task.mjs  ·  JobScreen</text>
+<text x="605" y="292" fill="#344f67" font-size="21" font-weight="400" text-anchor="start" letter-spacing="0" data-max="480">Cancel a turn, call look() or take(step).</text>
+<path d="M844 312V336" stroke="#284863" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-start="url(#a284863)" marker-end="url(#a284863)" />
+<rect x="56" y="337" width="451" height="54" rx="10" fill="#edf9f4" stroke="#93d4bd" stroke-width="2"/>
+<text x="76" y="372" fill="#007456" font-size="22" font-weight="700" text-anchor="start" letter-spacing="0" data-max="106">Browser</text>
+<text x="176" y="371" font-family="Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#007456" data-max="198">tasks/registry.mjs</text>
+<text x="378" y="371" fill="#007456" font-size="20" font-weight="600" text-anchor="start" letter-spacing="0" data-max="110">→ tab</text>
+<path d="M581 364L511 364" stroke="#007456" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-start="url(#a007456)" marker-end="url(#a007456)" />
+<rect x="585" y="337" width="519" height="54" rx="10" fill="#e4efff" stroke="#8bafe6" stroke-width="2"/>
+<text x="604" y="372" font-family="Menlo,Consolas,monospace" font-size="22" font-weight="600" fill="#1457b8" data-max="484">globalThis.tabCall(method, arg)</text>
+</g>
+<path d="M844 394L844 456" stroke="#1457b8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-start="url(#a1457b8)" marker-end="url(#a1457b8)" />
+<text x="865" y="431" fill="#1457b8" font-size="20" font-weight="700" text-anchor="start" letter-spacing="0" data-max="234">Desktop binding</text>
+<g id="draft-bridge">
+<rect x="36" y="459" width="1088" height="323" rx="15" fill="#eff6ff" stroke="#9cbfec" stroke-width="2"/>
+<g transform="translate(58 475)"><path d="M1 2H27V19H1ZM14 19V25M8 25H20M8 11L12 15L20 7" fill="none" stroke="#1457b8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="98" y="499" fill="#1457b8" font-size="25" font-weight="700" text-anchor="start" letter-spacing="0" data-max="215">Desktop bridge</text>
+<text x="310" y="498" font-family="Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#1457b8" data-max="374">apps/vlive/desktop/</text>
+<rect x="865" y="474" width="238" height="32" rx="7" fill="#dcecff" stroke="none" stroke-width="2"/>
+<text x="984" y="496" fill="#1457b8" font-size="18" font-weight="700" text-anchor="middle" letter-spacing="0" data-max="226">DRAFT  #13125</text>
+<rect x="56" y="520" width="355" height="108" rx="11" fill="white" stroke="#9cbfec" stroke-width="2"/>
+<text x="76" y="553" font-family="Menlo,Consolas,monospace" font-size="23" font-weight="600" fill="#1457b8" data-max="311">serve.py</text>
+<text x="76" y="585" fill="#344f67" font-size="21" font-weight="400" text-anchor="start" letter-spacing="0" data-max="320">Check origin and one-time key.</text>
+<text x="76" y="613" fill="#344f67" font-size="21" font-weight="400" text-anchor="start" letter-spacing="0" data-max="320">Route each request.</text>
+<rect x="740" y="520" width="364" height="108" rx="11" fill="white" stroke="#9cbfec" stroke-width="2"/>
+<text x="760" y="553" font-family="Menlo,Consolas,monospace" font-size="23" font-weight="600" fill="#1457b8" data-max="327">bridge.js</text>
+<text x="760" y="585" fill="#344f67" font-size="21" font-weight="400" text-anchor="start" letter-spacing="0" data-max="328">Bind tabCall in the page.</text>
+<text x="760" y="613" fill="#344f67" font-size="21" font-weight="400" text-anchor="start" letter-spacing="0" data-max="328">Send JSON and match replies.</text>
+<text x="575" y="550" fill="#1457b8" font-size="21" font-weight="700" text-anchor="middle" letter-spacing="0" data-max="301">WebSocket</text>
+<path d="M415 570L736 570" stroke="#1457b8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-start="url(#a1457b8)" marker-end="url(#a1457b8)" />
+<text x="575" y="601" fill="#1457b8" font-size="19" font-weight="600" text-anchor="middle" letter-spacing="0" data-max="308">ws://127.0.0.1:&lt;port&gt;/_desktop</text>
+<path d="M233 630V668" stroke="#1457b8" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-start="url(#a1457b8)" marker-end="url(#a1457b8)" />
+<text x="256" y="657" fill="#1457b8" font-size="20" font-weight="700" text-anchor="start" letter-spacing="0" data-max="409">open  ·  look  ·  act  ·  close</text>
+<rect x="56" y="671" width="520" height="91" rx="11" fill="white" stroke="#9cbfec" stroke-width="2"/>
+<text x="76" y="705" font-family="Menlo,Consolas,monospace" font-size="22" font-weight="600" fill="#1457b8" data-max="475">executor.py  ·  Executor.call()</text>
+<text x="76" y="739" fill="#344f67" font-size="21" font-weight="400" text-anchor="start" letter-spacing="0" data-max="475">Dispatch through the Window protocol.</text>
+<path d="M581 718L671 718" stroke="#1457b8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-start="url(#a1457b8)" marker-end="url(#a1457b8)" />
+<rect x="676" y="671" width="428" height="91" rx="11" fill="white" stroke="#9cbfec" stroke-width="2"/>
+<text x="696" y="705" font-family="Menlo,Consolas,monospace" font-size="22" font-weight="600" fill="#1457b8" data-max="389">macos.py  ·  OrderForm</text>
+<text x="696" y="739" fill="#344f67" font-size="21" font-weight="400" text-anchor="start" letter-spacing="0" data-max="388">Owned AppKit test form only</text>
+</g>
+<path d="M235 764L235 833" stroke="#6942a5" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-start="url(#a6942a5)" marker-end="url(#a6942a5)" stroke-dasharray="9 8"/>
+<text x="257" y="814" fill="#6942a5" font-size="21" font-weight="700" text-anchor="start" letter-spacing="0" data-max="848">Proposed window provider for external apps</text>
+<g id="proposed-window-provider">
+<rect x="36" y="836" width="1088" height="395" rx="15" fill="#f6f2ff" stroke="#c3ade8" stroke-width="2"/>
+<g transform="translate(58 852)"><path d="M14 1L25 5V13Q25 21 14 27Q3 21 3 13V5ZM9 13L13 17L20 9" fill="none" stroke="#6942a5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="98" y="876" fill="#6942a5" font-size="25" font-weight="700" text-anchor="start" letter-spacing="0" data-max="564">One locally selected macOS window</text>
+<rect x="838" y="851" width="264" height="32" rx="7" fill="#eadeff" stroke="none" stroke-width="2"/>
+<text x="970" y="873" fill="#6942a5" font-size="18" font-weight="700" text-anchor="middle" letter-spacing="0" data-max="252">PROPOSED  /  RFC</text>
+<text x="58" y="912" fill="#344f67" font-size="22" font-weight="400" text-anchor="start" letter-spacing="0" data-max="1042">Start read-only. Pairing grants no access. Editing requires separate local consent.</text>
+<rect x="56" y="934" width="509" height="183" rx="11" fill="white" stroke="#c3ade8" stroke-width="2"/>
+<g transform="translate(75 950)"><path d="M1 14Q14 -5 27 14Q14 33 1 14ZM9 14A5 5 0 1 0 19 14A5 5 0 1 0 9 14" fill="none" stroke="#1457b8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="116" y="973" font-family="Menlo,Consolas,monospace" font-size="24" font-weight="600" fill="#1457b8" data-max="300">look()</text>
+<text x="76" y="1009" fill="#344f67" font-size="21" font-weight="400" text-anchor="start" letter-spacing="0" data-max="470">Capture one window with ScreenCaptureKit.</text>
+<text x="76" y="1037" fill="#344f67" font-size="21" font-weight="400" text-anchor="start" letter-spacing="0" data-max="470">Match AX controls to its identity and bounds.</text>
+<text x="76" y="1070" font-family="Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#284863" data-max="470">picture, scale, part, controls</text>
+<text x="76" y="1100" fill="#6942a5" font-size="21" font-weight="700" text-anchor="start" letter-spacing="0" data-max="476">+ source token bound to this observation</text>
+<rect x="589" y="934" width="515" height="183" rx="11" fill="white" stroke="#c3ade8" stroke-width="2"/>
+<g transform="translate(608 950)"><path d="M4 1L24 15L15 16L20 25L15 27L10 18L4 24Z" fill="none" stroke="#007456" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="649" y="973" font-family="Menlo,Consolas,monospace" font-size="24" font-weight="600" fill="#007456" data-max="300">act(step)</text>
+<text x="609" y="1009" fill="#344f67" font-size="21" font-weight="400" text-anchor="start" letter-spacing="0" data-max="480">Check grant, source, revision and action ID.</text>
+<text x="609" y="1037" fill="#344f67" font-size="21" font-weight="400" text-anchor="start" letter-spacing="0" data-max="480">Recheck focus and target before input.</text>
+<text x="609" y="1065" fill="#344f67" font-size="21" font-weight="400" text-anchor="start" letter-spacing="0" data-max="480">Dispatch once. Verify via AX or a new frame.</text>
+<text x="609" y="1100" font-family="Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#284863" data-max="187">result, over</text>
+<text x="780" y="1100" fill="#007456" font-size="21" font-weight="700" text-anchor="start" letter-spacing="0" data-max="305">Stop if uncertain.</text>
+<rect x="56" y="1134" width="1048" height="77" rx="10" fill="#ebe4ff" stroke="none" stroke-width="2"/>
+<text x="76" y="1165" fill="#6942a5" font-size="22" font-weight="700" text-anchor="start" letter-spacing="0" data-max="162">Web change</text>
+<text x="246" y="1165" fill="#102a43" font-size="21" font-weight="500" text-anchor="start" letter-spacing="0" data-max="837">Bind the source token and turn revision when the plan is requested.</text>
+<text x="246" y="1194" fill="#102a43" font-size="21" font-weight="500" text-anchor="start" letter-spacing="0" data-max="837">Return both with the step. Signal cancellation when the turn changes.</text>
+</g>
+<g id="local-revocation">
+<rect x="36" y="1251" width="1088" height="101" rx="12" fill="#fff4f2" stroke="#e8b1ad" stroke-width="2"/>
+<g transform="translate(57 1268)"><path d="M8 2H20L26 8V20L20 26H8L2 20V8ZM10 10H18V18H10Z" fill="none" stroke="#b13636" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="99" y="1292" fill="#b13636" font-size="25" font-weight="700" text-anchor="start" letter-spacing="0" data-max="652">Local Stop, physical takeover or disconnect</text>
+<text x="59" y="1329" fill="#102a43" font-size="22" font-weight="500" text-anchor="start" letter-spacing="0" data-max="1042">Revoke locally and drop queued input. No new native dispatches after revocation.</text>
+<path d="M1125 1302H1143V1033H1108" stroke="#b13636" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ab13636)" stroke-dasharray="9 8"/>
+</g>
+</svg>
