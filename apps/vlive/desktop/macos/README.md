@@ -9,8 +9,8 @@ for the terminal in System Settings. The program only checks these permissions.
 Run from the repository root in a virtual environment (tested with Python 3.12 on macOS 27.3).
 
 ```sh
-python -m pip install -r apps/vlive/desktop/requirements-macos.txt
-python -m apps.vlive.desktop.observe /path/to/open-document.txt
+python -m pip install -r apps/vlive/desktop/macos/requirements.txt
+python -m apps.vlive.desktop.macos.observe /path/to/open-document.txt
 ```
 
 The path is the local read grant. A Web page cannot choose another path.
@@ -41,7 +41,7 @@ on the Python path, install aiohttp 3 and set `VLIVE_WEB_ROOT` to a trusted
 For separate checkouts set `PYTHONPATH=.:/path/to/bridge-checkout`. Start the local server with
 
 ```sh
-python -m apps.vlive.desktop.preview /path/to/open-document.txt --web-root "$VLIVE_WEB_ROOT"
+python -m apps.vlive.desktop.macos.preview /path/to/open-document.txt --web-root "$VLIVE_WEB_ROOT"
 ```
 
 Keep the printed one-use URL private. Only the read-only observer is attached.

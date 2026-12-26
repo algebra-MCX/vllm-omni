@@ -12,7 +12,7 @@ async def serve(document: Path, web_root: Path):
     try:
         from aiohttp import web
 
-        from .serve import application
+        from ..serve import application
     except ImportError as exc:
         raise SystemExit("Web preview requires the #13125 bridge and aiohttp") from exc
     from .observe import Observer

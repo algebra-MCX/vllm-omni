@@ -17,7 +17,7 @@ def documents(tmp_path, request):
     import AppKit
     import ApplicationServices
 
-    from apps.vlive.desktop.observe import Document, UnavailableError, attr
+    from apps.vlive.desktop.macos.observe import Document, UnavailableError, attr
 
     a, b = tmp_path / "vLive-A.txt", tmp_path / "vLive-B.txt"
     if getattr(request, "param", None) == "same-title":
