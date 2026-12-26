@@ -6,13 +6,105 @@ import asyncio
 import json
 import secrets
 from pathlib import Path
+from typing import Protocol
 
 from aiohttp import WSMsgType, web
 
 from .executor import Executor
 
 
-def application(root: Path, executor: Executor, token: str) -> web.Application:
+class Provider(Protocol):
+    @property
+    def revoked(self) -> bool: ...
+    def call(self, method: str, arg: object = None) -> dict: ...
+    def stop(self) -> None: ...
+    def revoke(self) -> None: ...
+    def advance_turn(self) -> int: ...
+
+
+async def serve_requests(ws: web.WebSocketResponse, provider: Provider) -> None:
+    """One reader. Bound outstanding native work to one look and one act.
+
+    Only the owned AppKit form needs main-thread calls. Cross-process providers
+    have a fast stop barrier separate from potentially slow native teardown.
+    """
+    main_thread = isinstance(provider, Executor)
+    running = {}
+    last_id = 0
+
+    async def watch_control():
+        # Local takeover may arrive with no client request in progress.
+        while not ws.closed and not provider.revoked:
+            await asyncio.sleep(0.02)
+        if not ws.closed:
+            await ws.close()
+
+    async def respond(method, arg, request_id):
+        try:
+            try:
+                if main_thread or method == "open":
+                    result = provider.call(method, arg)
+                else:
+                    result = await asyncio.to_thread(provider.call, method, arg)
+            except ValueError as exc:
+                result = {"error": str(exc)}
+            if not ws.closed and (not provider.revoked or method == "act" or "error" in result):
+                await ws.send_json([request_id, result] if request_id else result)
+            if provider.revoked:
+                await ws.close()
+        except Exception:
+            provider.stop()
+            await ws.close(code=1011)
+            raise
+
+    try:
+        async with asyncio.TaskGroup() as group:
+            group.create_task(watch_control())
+            try:
+                async for msg in ws:
+                    if msg.type != WSMsgType.TEXT or provider.revoked:
+                        break
+                    data = json.loads(msg.data)
+                    if not isinstance(data, list) or len(data) not in (2, 3):
+                        break
+                    method, arg = data[:2]
+                    request_id = data[2] if len(data) == 3 else None
+                    if len(data) == 3:
+                        if type(request_id) is not int or request_id <= last_id:
+                            break
+                        last_id = request_id
+                    elif last_id or not main_thread:
+                        # The original unnumbered form client is strictly sequential.
+                        break
+                    if method == "close":
+                        provider.stop()
+                        await ws.send_json([request_id, {}] if request_id else {})
+                        break
+                    if method == "interrupt" and request_id:
+                        revision = provider.advance_turn()
+                        await ws.send_json([request_id, {"task_revision": revision}])
+                    elif method not in ("open", "look", "act"):
+                        break
+                    elif main_thread or method == "open":
+                        await respond(method, arg, request_id)
+                    elif method in running and not running[method].done():
+                        await ws.send_json([request_id, {"error": "request already in progress"}])
+                    else:
+                        running[method] = group.create_task(respond(method, arg, request_id))
+            except (ValueError, ConnectionError):
+                pass
+            finally:
+                provider.stop()
+                # Reject pending browser promises before waiting for worker teardown.
+                await ws.close()
+    finally:
+        if main_thread:
+            provider.revoke()
+        else:
+            await asyncio.to_thread(provider.revoke)
+
+
+def application(root: Path, executor: Provider, token: str) -> web.Application:
     index = (root / "index.html").read_text(encoding="utf-8")
     script = Path(__file__).with_name("bridge.js").read_text(encoding="utf-8")
     if "<head>" not in index or not (root / "tasks/job/task.mjs").is_file():
@@ -40,23 +132,7 @@ def application(root: Path, executor: Executor, token: str) -> web.Application:
         if claimed or auth.type != WSMsgType.TEXT or not secrets.compare_digest(auth.data.encode(), token.encode()):
             return await close_unpaired(ws)
         claimed = True
-        try:
-            async for msg in ws:
-                if msg.type != WSMsgType.TEXT:
-                    break
-                try:
-                    data = json.loads(msg.data)
-                    if not isinstance(data, list) or len(data) != 2:
-                        raise ValueError("expected [method, argument]")
-                    method, arg = data
-                    reply = executor.call(method, arg)
-                except ValueError as exc:
-                    reply = {"error": str(exc)}
-                await ws.send_json(reply)
-                if executor.revoked:
-                    break
-        finally:
-            executor.revoke()
+        await serve_requests(ws, executor)
         return ws
 
     async def close_unpaired(ws: web.WebSocketResponse) -> web.WebSocketResponse:

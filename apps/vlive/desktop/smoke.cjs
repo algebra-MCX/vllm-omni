@@ -10,26 +10,35 @@ async function exercise() {
   const screen = new JobScreen();
   await screen.attach();
   const initial = screen.shown();
+  const take = step => screen.take(step, screen.planSource);
   const city = screen.controls.find(c => c.name === 'City');
-  const click = await screen.take({ do: 'click', x: city.x, y: city.y });
-  const duplicate = await screen.take({ do: 'type', on: city.n, text: 'Paris' });
+  const click = await take({ do: 'click', x: city.x, y: city.y });
+  const duplicate = await take({ do: 'type', on: city.n, text: 'Paris' });
   await screen.look();
   const focused = screen.controls.find(c => c.isFocused)?.name;
   const edits = [];
   for (const [on, text] of [[1, 'Ada'], [2, 'Rome']]) {
-    edits.push(await screen.take({ do: 'type', on, text }));
+    edits.push(await take({ do: 'type', on, text }));
+    await screen.look();
+  }
+  const held = screen.planSource;
+  if (held) {
+    await screen.interrupt();
+    await screen.look();
+    const late = await screen.take({ do: 'type', on: 2, text: 'Paris' }, held);
+    if (!late.result.startsWith('nothing was done')) throw new Error('stale plan was accepted');
     await screen.look();
   }
   const fields = screen.controls.map(c => c.value);
   const changed = initial !== screen.shown();
-  await screen.take({ do: 'type', on: city.n, text: '' });
+  await take({ do: 'type', on: city.n, text: '' });
   await screen.look();
   const restored = screen.controls.map(c => c.value);
-  const refused = await screen.take({ do: 'key', key: 'Enter' });
+  const refused = await take({ do: 'key', key: 'Enter' });
   await globalThis.tabCall('close');
   let stopped;
   try {
-    stopped = (await screen.take({ do: 'type', on: 2, text: 'Paris' })).over;
+    stopped = (await take({ do: 'type', on: 2, text: 'Paris' })).over;
   } catch (error) {
     stopped = error.message === 'Desktop session ended';
   }

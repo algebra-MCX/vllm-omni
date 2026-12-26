@@ -2,6 +2,7 @@
 # SPDX-FileCopyrightText: Copyright contributors to the vLLM-Omni project
 
 from dataclasses import dataclass
+from secrets import token_urlsafe
 from time import monotonic
 from typing import Protocol
 
@@ -35,6 +36,17 @@ class Executor:
         self.revoked = False
         self.source: tuple[Field, ...] = ()
         self.captured = 0.0
+        self.revision = 0
+        self.window_id = token_urlsafe(16)
+        self.token = None
+
+    def advance_turn(self) -> int:
+        self.revision += 1
+        self.source = ()
+        return self.revision
+
+    def stop(self) -> None:
+        self.revoke()
 
     def revoke(self) -> None:
         self.revoked = True
@@ -86,9 +98,26 @@ class Executor:
             )
             for i, f in enumerate(self.source, 1)
         ]
-        return dict(picture=picture, scale=scale, part=dict(x=0, y=0, width=width, height=height), controls=controls)
+        self.token = token_urlsafe(20)
+        return dict(
+            picture=picture,
+            scale=scale,
+            part=dict(x=0, y=0, width=width, height=height),
+            controls=controls,
+            observation_id=self.token,
+            task_revision=self.revision,
+            window_id=self.window_id,
+            window_generation=1,
+            captured_at_ns=str(int(self.captured * 1_000_000_000)),
+        )
 
     def act(self, step: object) -> dict:
+        if (
+            isinstance(step, dict)
+            and "observation_id" in step
+            and (step["observation_id"] != self.token or step.get("task_revision") != self.revision)
+        ):
+            return refused("look again before acting")
         source, self.source = self.source, ()
         if not source or monotonic() - self.captured > 15 or source != self.window.fields():
             return refused("look again before acting")

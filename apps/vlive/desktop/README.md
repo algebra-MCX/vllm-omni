@@ -88,3 +88,19 @@ VLIVE_TEST_APPKIT=1 python -m pytest --noconftest -o addopts='' -q tests/apps/vl
 The first command uses a fake window and a local socket. The second also
 opens native windows, queues synthetic input, posts a focus-loss notification
 and checks window closure. Both commands omit the engine fixtures.
+
+### Interruptible providers
+
+The injected bridge keeps the four tab operations. It adds a monotonic request
+ID to the private socket envelope so a control reply can precede an outstanding
+look. The interrupt signal advances the provider's revision. A close invalidates
+authority before asynchronous capture cleanup. At most one capture and one
+action can be in flight. Excess work is refused, never queued for later replay.
+An external provider has separate stop and cleanup methods. The AppKit demo
+stays on the main thread and still supports the sequential preview above.
+
+With the companion Web changes, keep `screen.planSource` when planning and pass
+it as the second argument to `screen.take(step, source)`. The smoke test also
+holds a plan across an interruption, refreshes the picture, then verifies the
+late edit was refused. Legacy form calls without a source retain the original
+sequential limitations. Do not use them for external edits.
