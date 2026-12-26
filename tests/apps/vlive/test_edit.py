@@ -11,7 +11,7 @@ pytestmark = [pytest.mark.core_model, pytest.mark.cpu]
 
 @pytest.fixture
 def trial(documents):
-    from apps.vlive.desktop.edit import EditTrial
+    from apps.vlive.desktop.macos.edit import EditTrial
 
     session = EditTrial(documents[0])
     try:
@@ -32,8 +32,8 @@ def proposal(view, key, text="Ada Rome"):
 
 def grant_when_idle(trial, path):
     """Wait before the grant only. Never repeat a write or ignore an interruption."""
-    from apps.vlive.desktop.edit import input_counts
-    from apps.vlive.desktop.observe import UnavailableError
+    from apps.vlive.desktop.macos.edit import input_counts
+    from apps.vlive.desktop.macos.observe import UnavailableError
 
     if trial.observer.capture is None:
         trial.call("look")
@@ -53,7 +53,7 @@ def grant_when_idle(trial, path):
 
 
 def test_real_rejections(documents, trial):
-    from apps.vlive.desktop.observe import UnavailableError, attr
+    from apps.vlive.desktop.macos.observe import UnavailableError, attr
 
     path, other, a, b = documents
     first = trial.call("look")
@@ -81,7 +81,7 @@ def test_real_rejections(documents, trial):
 
 @pytest.mark.parametrize("documents", ["trailing-newline"], indirect=True)
 def test_unrestorable_original(documents, trial):
-    from apps.vlive.desktop.observe import attr
+    from apps.vlive.desktop.macos.observe import attr
 
     path, _, a, _ = documents
     assert attr(a.editor, "Value") == "Ada Paris\n"
@@ -95,7 +95,7 @@ def test_unrestorable_original(documents, trial):
 def test_geometry_change(documents, trial):
     import ApplicationServices
 
-    from apps.vlive.desktop.observe import attr
+    from apps.vlive.desktop.macos.observe import attr
 
     path, _, a, b = documents
     grant_when_idle(trial, path)
@@ -122,7 +122,7 @@ def test_local_stop(documents, trial):
 
 @pytest.mark.skipif(os.getenv("VLIVE_TEST_TAKEOVER") != "1", reason="Physical input required")
 def test_takeover(documents, trial):
-    from apps.vlive.desktop.observe import attr
+    from apps.vlive.desktop.macos.observe import attr
 
     path, _, a, b = documents
     grant_when_idle(trial, path)
@@ -159,7 +159,7 @@ def foreground(documents):
 
 @pytest.mark.skipif(os.getenv("VLIVE_TEST_WRITE") != "1", reason="Foreground input requires opt-in")
 def test_reversible_edit(documents, trial, foreground):
-    from apps.vlive.desktop.observe import attr
+    from apps.vlive.desktop.macos.observe import attr
 
     path, _, a, b = documents
     try:
@@ -192,7 +192,7 @@ def test_external_edit_invalidates_source(documents, trial):
     """Change a real document independently of the agent and check dispatch is blocked."""
     import ApplicationServices
 
-    from apps.vlive.desktop.observe import attr
+    from apps.vlive.desktop.macos.observe import attr
 
     path, _, a, b = documents
     grant_when_idle(trial, path)
@@ -215,8 +215,8 @@ def test_external_edit_invalidates_source(documents, trial):
 def test_loopback_correction(documents, connect):
     import asyncio
 
-    from apps.vlive.desktop.edit import EditTrial
-    from apps.vlive.desktop.observe import attr
+    from apps.vlive.desktop.macos.edit import EditTrial
+    from apps.vlive.desktop.macos.observe import attr
 
     path, _, a, b = documents
     trial = EditTrial(path)
@@ -264,8 +264,8 @@ def test_foreground_takeover(documents, connect, request):
     import AppKit
     import Quartz
 
-    from apps.vlive.desktop.edit import EditTrial
-    from apps.vlive.desktop.observe import attr
+    from apps.vlive.desktop.macos.edit import EditTrial
+    from apps.vlive.desktop.macos.observe import attr
 
     path, _, a, b = documents
     trial = EditTrial(path)
