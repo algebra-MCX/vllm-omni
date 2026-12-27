@@ -1,0 +1,26 @@
+{
+  "legacy-0": {
+    "frames": {
+      "shape": [
+        1,
+        576,
+        1024,
+        3
+      ],
+      "dtype": "uint8",
+      "sha256": "569fcf937b448edcc7b43a24a235f151e9eb6c02ae08b569bb82e8bc376bb568"
+    }
+  },
+  "unified-0": {
+    "frames": {
+      "shape": [
+        1,
+        576,
+        1024,
+        3
+      ],
+      "dtype": "uint8",
+      "sha256": "569fcf937b448edcc7b43a24a235f151e9eb6c02ae08b569bb82e8bc376bb568"
+    }
+  }
+}

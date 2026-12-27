@@ -1,0 +1,11 @@
+b66f0ef1f588ef39f5f479524af93e0806cf7d5b4c8d259acb2feb88df858c7e  ./image_edit/comparison.json
+c2628cd8c77ee19c3bb2737efb472c1afdf872ce210e36b4cac0f58b05e4e200  ./image_edit/legacy-0.png
+c2628cd8c77ee19c3bb2737efb472c1afdf872ce210e36b4cac0f58b05e4e200  ./image_edit/unified-0.png
+ca919a2b94779d86211af693a8740a2b6b611a02bf5572c8c45d030f6c14e193  ./image_to_video/comparison.json
+ffbcd4ef664997a4d0cb3b352bbbdc48f0dc782fc5db713f6067fac8c6fb3ebd  ./image_to_video/legacy-0.mp4
+ffbcd4ef664997a4d0cb3b352bbbdc48f0dc782fc5db713f6067fac8c6fb3ebd  ./image_to_video/unified-0.mp4
+493cbcaecef3c044029f663cfd32f3c2a18a64536c6b4a3b4f0b1cd2feb81d60  ./resident/comparison.json
+88557d4ee2ecb4d6c4c27f29e6943f6fa303274fd1a73df4a3dde9aa83ee05f6  ./resident/legacy-0.mp4
+8a93a24253975d266294db905ce72578f3e334bd46cd2f1714b2c89f59cb480f  ./resident/legacy-0.wav
+88557d4ee2ecb4d6c4c27f29e6943f6fa303274fd1a73df4a3dde9aa83ee05f6  ./resident/unified-0.mp4
+9a3add5bfafef5b27ee0621c988d188daabd8385fa77dc29e066c850538311e7  ./resident/unified-0.wav

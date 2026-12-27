@@ -1,0 +1,64 @@
+{
+  "legacy-0": {
+    "frames": {
+      "shape": [
+        125,
+        256,
+        448,
+        3
+      ],
+      "dtype": "uint8",
+      "sha256": "ea958516c4557064ebc0af5b58accac7f3d998091b13ed2a73d02655164e96ba"
+    },
+    "audio": {
+      "shape": [
+        441000,
+        2
+      ],
+      "dtype": "float32",
+      "sha256": "92bfad1e9af1066a3bac084ec58ada9835e0b1f914a172a1a2478a4e93cc2565"
+    },
+    "fps": 12.5,
+    "frame_count": 125,
+    "duration_s": 10.0,
+    "video_first_pts_s": 0.0,
+    "audio_hz": 44100,
+    "channels": 2,
+    "audio_first_pts_s": 0.0,
+    "audio_stream_duration_s": 10.0,
+    "original_audio_duration_s": 10.0,
+    "original_end_delta_s": 0.0,
+    "muxed_end_delta_s": 0.0
+  },
+  "unified-0": {
+    "frames": {
+      "shape": [
+        125,
+        256,
+        448,
+        3
+      ],
+      "dtype": "uint8",
+      "sha256": "ea958516c4557064ebc0af5b58accac7f3d998091b13ed2a73d02655164e96ba"
+    },
+    "audio": {
+      "shape": [
+        441000,
+        2
+      ],
+      "dtype": "float32",
+      "sha256": "92bfad1e9af1066a3bac084ec58ada9835e0b1f914a172a1a2478a4e93cc2565"
+    },
+    "fps": 12.5,
+    "frame_count": 125,
+    "duration_s": 10.0,
+    "video_first_pts_s": 0.0,
+    "audio_hz": 44100,
+    "channels": 2,
+    "audio_first_pts_s": 0.0,
+    "audio_stream_duration_s": 10.0,
+    "original_audio_duration_s": 10.0,
+    "original_end_delta_s": 0.0,
+    "muxed_end_delta_s": 0.0
+  }
+}

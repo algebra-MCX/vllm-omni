@@ -1,0 +1,34 @@
+{
+  "legacy-0": {
+    "frames": {
+      "shape": [
+        5,
+        256,
+        448,
+        3
+      ],
+      "dtype": "uint8",
+      "sha256": "90c07891ada3b7fe85bd84bb297215b124d2974be69f4fcf186fd3092766e16d"
+    },
+    "fps": 12,
+    "frame_count": 5,
+    "duration_s": 0.4166666666666667,
+    "video_first_pts_s": 0.0
+  },
+  "unified-0": {
+    "frames": {
+      "shape": [
+        5,
+        256,
+        448,
+        3
+      ],
+      "dtype": "uint8",
+      "sha256": "90c07891ada3b7fe85bd84bb297215b124d2974be69f4fcf186fd3092766e16d"
+    },
+    "fps": 12,
+    "frame_count": 5,
+    "duration_s": 0.4166666666666667,
+    "video_first_pts_s": 0.0
+  }
+}
