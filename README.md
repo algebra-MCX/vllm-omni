@@ -9,6 +9,10 @@ The input is [rabbit.png](https://github.com/vllm-project/vllm-omni/blob/99214df
 | image_edit | [PNG](image_edit/legacy-0.png) | [PNG](image_edit/unified-0.png) | — | [checks](image_edit/comparison.json) |
 | image_to_video | [MP4](image_to_video/legacy-0.mp4) | [MP4](image_to_video/unified-0.mp4) | — | [checks](image_to_video/comparison.json) |
 | resident | [MP4](resident/legacy-0.mp4) [WAV](resident/legacy-0.wav) | [MP4](resident/unified-0.mp4) [WAV](resident/unified-0.wav) | — | [checks](resident/comparison.json) |
+| module | [MP4](module/legacy-0.mp4) [WAV](module/legacy-0.wav) | [MP4](module/unified-0.mp4) [WAV](module/unified-0.wav) | [MP4](module/unified-1.mp4) [WAV](module/unified-1.wav) | [checks](module/comparison.json) |
+| layer | [MP4](layer/legacy-0.mp4) [WAV](layer/legacy-0.wav) | [MP4](layer/unified-0.mp4) [WAV](layer/unified-0.wav) | [MP4](layer/unified-1.mp4) [WAV](layer/unified-1.wav) | [checks](layer/comparison.json) |
+| allgather | [MP4](allgather/legacy-0.mp4) [WAV](allgather/legacy-0.wav) | [MP4](allgather/unified-0.mp4) [WAV](allgather/unified-0.wav) | [MP4](allgather/unified-1.mp4) [WAV](allgather/unified-1.wav) | [checks](allgather/comparison.json) |
+| vae_parallel | [MP4](vae_parallel/legacy-0.mp4) [WAV](vae_parallel/legacy-0.wav) | [MP4](vae_parallel/unified-0.mp4) [WAV](vae_parallel/unified-0.wav) | [MP4](vae_parallel/unified-1.mp4) [WAV](vae_parallel/unified-1.wav) | [checks](vae_parallel/comparison.json) |
 
 ## Reproduction and limitations
 
@@ -22,3 +26,7 @@ The input is [rabbit.png](https://github.com/vllm-project/vllm-omni/blob/99214df
 ### Loader
 
 [Candidate 8787ad97](https://github.com/algebra-MCX/vllm-omni/commit/8787ad97031219733a3556661ea1730e0773eae8), tested model and end-to-end sources in integrated Git tree `81447a3847c794733ec12d385cae1e76185fbae9`. Three tests passed in job 37398 with `-k 'test_lance_weight_parity or test_magi2_w13'`. One passed in job 37399 with `-k test_magi2_weight_parity`.
+
+### Offloader
+
+[Candidate cdf3328f](https://github.com/algebra-MCX/vllm-omni/commit/cdf3328f124da4cea34abaef74c9fcc2faf77043), tested model and end-to-end sources in integrated Git tree `a638f5d19d0cf88d6d8edc115f21b293adc82914`. Four tests passed in job 37402 with `-k 'test_magi2_weight_parity and not resident'`. Module, layer and parallel VAE use SP4 with text TP1. AllGather uses TP2 / SP2 with text TP2. The VAE case also distributes five actual decoder tiles across four ranks. In each case a worker RPC sends the first real audio latent with transposed axes to trigger a channel error between the two unified requests. This checks component recovery.

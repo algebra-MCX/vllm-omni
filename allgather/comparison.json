@@ -1,0 +1,95 @@
+{
+  "legacy-0": {
+    "frames": {
+      "shape": [
+        125,
+        256,
+        448,
+        3
+      ],
+      "dtype": "uint8",
+      "sha256": "3be00d60bfbff8f65890478272d80e3a4fa7a7dc3e054bcc63c8ab211bbff040"
+    },
+    "audio": {
+      "shape": [
+        441000,
+        2
+      ],
+      "dtype": "float32",
+      "sha256": "12d2548da9c5d54087ee417ecab5acf3a458f7b5de50ce7db1738af106d21f35"
+    },
+    "fps": 12.5,
+    "frame_count": 125,
+    "duration_s": 10.0,
+    "video_first_pts_s": 0.0,
+    "audio_hz": 44100,
+    "channels": 2,
+    "audio_first_pts_s": 0.0,
+    "audio_stream_duration_s": 10.0,
+    "original_audio_duration_s": 10.0,
+    "original_end_delta_s": 0.0,
+    "muxed_end_delta_s": 0.0
+  },
+  "unified-0": {
+    "frames": {
+      "shape": [
+        125,
+        256,
+        448,
+        3
+      ],
+      "dtype": "uint8",
+      "sha256": "3be00d60bfbff8f65890478272d80e3a4fa7a7dc3e054bcc63c8ab211bbff040"
+    },
+    "audio": {
+      "shape": [
+        441000,
+        2
+      ],
+      "dtype": "float32",
+      "sha256": "12d2548da9c5d54087ee417ecab5acf3a458f7b5de50ce7db1738af106d21f35"
+    },
+    "fps": 12.5,
+    "frame_count": 125,
+    "duration_s": 10.0,
+    "video_first_pts_s": 0.0,
+    "audio_hz": 44100,
+    "channels": 2,
+    "audio_first_pts_s": 0.0,
+    "audio_stream_duration_s": 10.0,
+    "original_audio_duration_s": 10.0,
+    "original_end_delta_s": 0.0,
+    "muxed_end_delta_s": 0.0
+  },
+  "unified-1": {
+    "frames": {
+      "shape": [
+        125,
+        256,
+        448,
+        3
+      ],
+      "dtype": "uint8",
+      "sha256": "3be00d60bfbff8f65890478272d80e3a4fa7a7dc3e054bcc63c8ab211bbff040"
+    },
+    "audio": {
+      "shape": [
+        441000,
+        2
+      ],
+      "dtype": "float32",
+      "sha256": "12d2548da9c5d54087ee417ecab5acf3a458f7b5de50ce7db1738af106d21f35"
+    },
+    "fps": 12.5,
+    "frame_count": 125,
+    "duration_s": 10.0,
+    "video_first_pts_s": 0.0,
+    "audio_hz": 44100,
+    "channels": 2,
+    "audio_first_pts_s": 0.0,
+    "audio_stream_duration_s": 10.0,
+    "original_audio_duration_s": 10.0,
+    "original_end_delta_s": 0.0,
+    "muxed_end_delta_s": 0.0
+  }
+}
